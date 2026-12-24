@@ -61,8 +61,23 @@ export default function AreaMenu({ area, places, across = false, shape = 'flex f
     const inside = area.kind === 'admin' && list.some(byteprint) && !own.includes(pathname.split('/')[2] ?? 'index');
     // On a low screen the open entry can be further down.
     useEffect(() => {
-        box.current?.querySelector(':is([data-status=active], [data-inside])')?.scrollIntoView({ block: 'nearest' });
-    }, [pathname, inside]);
+        const around = box.current?.parentElement;
+        if (!around) return;
+        const show = () => box.current?.querySelector(':is([data-status=active], [data-inside])')?.scrollIntoView({ block: 'nearest' });
+        // What extensions add above arrives a moment later and pushes the open entry down again.
+        const seen = new ResizeObserver(show);
+        for (const part of [around, ...around.children]) seen.observe(part);
+        const end = () => seen.disconnect();
+        const late = setTimeout(end, 3000);
+        around.addEventListener('wheel', end, { once: true, passive: true });
+        around.addEventListener('pointerdown', end, { once: true });
+        return () => {
+            clearTimeout(late);
+            around.removeEventListener('wheel', end);
+            around.removeEventListener('pointerdown', end);
+            end();
+        };
+    }, [pathname, inside, places]);
     const fits = fitting(items);
     let group: string | null = null;
 

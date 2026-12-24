@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.5
+
+- The mark of Byteprint in the menu has the colour and the line of the icons beside it
+- The open entry stays in view when something is added above it in a long menu
+- The icon of an empty page has no box behind it
+
 ## 2.3.4
 
 - The entry Byteprint in the menu shows the mark of Byteprint instead of an anchor

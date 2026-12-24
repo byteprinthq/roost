@@ -1041,6 +1041,17 @@ label {
     box-shadow: 0 var(--edge) 0 var(--border);
 }
 /* A note that nothing is there yet needs no box of its own inside a box. */
+/* The icon of an empty page stands free, without a tile behind it. */
+[data-ui='empty'][data-part='media'][data-variant='icon'] {
+    width: auto;
+    height: auto;
+    background: none;
+    color: var(--muted-foreground);
+}
+[data-ui='empty'][data-part='media'][data-variant='icon'] svg {
+    width: 2rem;
+    height: 2rem;
+}
 .roost :is([data-ui='card'], .bg-card) [data-ui='empty'][data-part='root'] {
     border: 0;
     background: none;

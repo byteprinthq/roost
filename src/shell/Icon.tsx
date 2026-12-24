@@ -3,15 +3,14 @@ import { NamedIcon, loadIconNames } from '@pterodactyl/sdk';
 import { useContent } from '../content';
 import { files, lines } from '../drawn';
 
-/** The mark of Byteprint. Its loose piece is pale beside light writing and deep beside dark writing, so it stands out on a pressed entry too. */
+/** The mark of Byteprint as a line icon: colour, size and line of the icons beside it. */
 function Mark({ size, className }: { size: number; className: string }) {
     return (
-        <svg width={size} height={size} viewBox='0 0 65 67' aria-hidden data-icon='byteprint' className={className}>
-            <path
-                fill='#E0195F'
-                d='M5 10h16a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5zM5 39h16a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V44a5 5 0 0 1 5-5zM34 39h16a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5H34a5 5 0 0 1-5-5V44a5 5 0 0 1 5-5z'
-            />
-            <rect x={37} y={2} width={26} height={26} rx={5} fill='#FFC4DA' style={{ fill: 'oklch(from currentColor clamp(0.38, (l - 0.5) * 99, 0.87) 0.1 0)' }} />
+        <svg width={size} height={size} viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth={2} strokeLinecap='round' strokeLinejoin='round' aria-hidden data-icon='byteprint' className={className}>
+            <rect x={2.5} y={5.5} width={6.5} height={6.5} rx={1.25} />
+            <rect x={2.5} y={15} width={6.5} height={6.5} rx={1.25} />
+            <rect x={12} y={15} width={6.5} height={6.5} rx={1.25} />
+            <rect x={15} y={2.5} width={6.5} height={6.5} rx={1.25} />
         </svg>
     );
 }
