@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- A small world of its own, with its sun up: that is how Roost shows a server that runs. -->
-  <circle cx="338" cy="142" r="76" fill="#FFC857"/>
-  <path d="M96 320c0-24 34-62 66-120 20-38 52-38 74 0 14 26 26 42 42 56 30-32 72-32 102 0 22 24 36 40 36 64Z" fill="#3FA796"/>
-  <path d="M84 326h344c10 40-66 64-104 104-14 16-28 26-46 26h-44c-18 0-32-10-46-26-38-40-114-64-104-104Z" fill="#7A4E6D"/>
-  <path d="M44 316c0-18 14-32 32-32 40 0 58 20 98 20s56-22 94-22 56 22 94 22c36 0 50-20 74-20 18 0 32 14 32 32 0 26-20 44-46 44H90c-26 0-46-18-46-44Z" fill="#7CD992"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none"><mask id="r"><rect width="128" height="128" fill="#fff"/><circle cx="88" cy="88" r="13" fill="#000"/></mask><g mask="url(#r)"><path d="M64 10C33 10 10 34 10 64S33 118 64 118C78 118 74 104 78 94C82 82 118 92 118 62C118 32 94 10 64 10Z" fill="#8E87E0"/></g><circle cx="37" cy="50" r="10" fill="#F2AB62"/><circle cx="64" cy="34" r="10" fill="#EAE6FC"/><circle cx="91" cy="50" r="10" fill="#575199"/><circle cx="36" cy="80" r="10" fill="#FFD8AE"/></svg>
