@@ -2,6 +2,8 @@
 
 A game look for the whole Pterodactyl v2 panel. Every server is a world of its own, every page is made of tiles, and every colour is yours.
 
+Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+
 ![The servers, each with a landscape of its own](art/page.webp)
 
 - **Designs.** 30 complete ones, one for almost every kind of server: blocks, factories, farming, wasteland, dinosaurs, vikings, zombies, horror, shooters, castles, racing, space, under water, roleplay, voice, bots, websites and more. Each is built in its own way, not only coloured: menu, server list, server page, letters, sign-in. Search by game or mood, see first what fits the servers you have, press one to try it. Your words, pictures, alerts, links and own blocks stay.
@@ -139,9 +141,14 @@ On a test panel of its own, `tests/speed.php` times that check, `tests/move.sh` 
 
 Some views started from the classic theme of the Pterodactyl panel, see `LICENSE`. The fonts are under the SIL Open Font License, see `src/fonts`: Rubik, Outfit, Montserrat, Space Mono, and the ones listed in `src/type.ts`. Their files are in `src/.fonts`, which the package leaves out because the built ones are in `dist`.
 
+## Made by Zrzur
+
+This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
+
 ## Licence
 
-[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 Zrzur. In plain words (the licence itself is what counts):
+[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 [Zrzur](https://zrzur.com). In plain words (the licence itself is what counts):
 
 - You may use it for free, also on a panel you earn money with.
 - You may read the code, change it for yourself, and send changes back.
