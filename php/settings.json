@@ -1,0 +1,2066 @@
+{
+  "darkBackground": {
+    "type": "color",
+    "label": "Page",
+    "tab": "Dark colours",
+    "default": "#1c1c2f",
+    "token": "--roost-dark-background"
+  },
+  "darkSurface": {
+    "type": "color",
+    "label": "Tiles and boxes",
+    "tab": "Dark colours",
+    "default": "#292940",
+    "token": "--roost-dark-surface"
+  },
+  "darkRaised": {
+    "type": "color",
+    "label": "Fields and menus",
+    "tab": "Dark colours",
+    "default": "#373853",
+    "token": "--roost-dark-raised"
+  },
+  "darkMenu": {
+    "type": "color",
+    "label": "Side menu",
+    "tab": "Dark colours",
+    "default": "#171728",
+    "token": "--roost-dark-menu"
+  },
+  "darkLine": {
+    "type": "color",
+    "label": "Edges and lines",
+    "tab": "Dark colours",
+    "default": "#4a4b68",
+    "token": "--roost-dark-line"
+  },
+  "darkText": {
+    "type": "color",
+    "label": "Text",
+    "tab": "Dark colours",
+    "default": "#ebecf7",
+    "token": "--roost-dark-text"
+  },
+  "darkQuiet": {
+    "type": "color",
+    "label": "Quiet text",
+    "tab": "Dark colours",
+    "default": "#adafc8",
+    "token": "--roost-dark-quiet"
+  },
+  "darkPrimary": {
+    "type": "color",
+    "label": "Main buttons",
+    "tab": "Dark colours",
+    "default": "#f1a967",
+    "token": "--roost-dark-primary"
+  },
+  "darkMark": {
+    "type": "color",
+    "label": "Links and marks",
+    "tab": "Dark colours",
+    "default": "#f2ad70",
+    "token": "--roost-dark-mark"
+  },
+  "darkFrame": {
+    "type": "color",
+    "label": "Frame around what you are on",
+    "tab": "Dark colours",
+    "default": "#69e0c4",
+    "token": "--roost-dark-frame"
+  },
+  "darkRunning": {
+    "type": "color",
+    "label": "Running, start",
+    "tab": "Dark colours",
+    "default": "#70cf94",
+    "token": "--roost-dark-running"
+  },
+  "darkWaiting": {
+    "type": "color",
+    "label": "Starting, warnings",
+    "tab": "Dark colours",
+    "default": "#e8c365",
+    "token": "--roost-dark-waiting"
+  },
+  "darkDanger": {
+    "type": "color",
+    "label": "Danger, stop, delete",
+    "tab": "Dark colours",
+    "default": "#f48687",
+    "token": "--roost-dark-danger"
+  },
+  "darkChart1": {
+    "type": "color",
+    "label": "First line",
+    "tab": "Dark colours",
+    "default": "#f2ad70",
+    "token": "--roost-dark-chart1"
+  },
+  "darkChart2": {
+    "type": "color",
+    "label": "Second line",
+    "tab": "Dark colours",
+    "default": "#62d5bb",
+    "token": "--roost-dark-chart2"
+  },
+  "darkConsole": {
+    "type": "color",
+    "label": "Background",
+    "tab": "Dark colours",
+    "default": "#111021",
+    "token": "--roost-dark-console"
+  },
+  "darkConsoleText": {
+    "type": "color",
+    "label": "Text",
+    "tab": "Dark colours",
+    "default": "#e1e2eb",
+    "token": "--roost-dark-consoletext"
+  },
+  "lightBackground": {
+    "type": "color",
+    "label": "Page",
+    "tab": "Light colours",
+    "default": "#e5e6f3",
+    "token": "--roost-light-background"
+  },
+  "lightSurface": {
+    "type": "color",
+    "label": "Tiles and boxes",
+    "tab": "Light colours",
+    "default": "#f9f9fe",
+    "token": "--roost-light-surface"
+  },
+  "lightRaised": {
+    "type": "color",
+    "label": "Fields and menus",
+    "tab": "Light colours",
+    "default": "#d9daeb",
+    "token": "--roost-light-raised"
+  },
+  "lightMenu": {
+    "type": "color",
+    "label": "Side menu",
+    "tab": "Light colours",
+    "default": "#f0f0fa",
+    "token": "--roost-light-menu"
+  },
+  "lightLine": {
+    "type": "color",
+    "label": "Edges and lines",
+    "tab": "Light colours",
+    "default": "#bec0d5",
+    "token": "--roost-light-line"
+  },
+  "lightText": {
+    "type": "color",
+    "label": "Text",
+    "tab": "Light colours",
+    "default": "#24243a",
+    "token": "--roost-light-text"
+  },
+  "lightQuiet": {
+    "type": "color",
+    "label": "Quiet text",
+    "tab": "Light colours",
+    "default": "#575872",
+    "token": "--roost-light-quiet"
+  },
+  "lightPrimary": {
+    "type": "color",
+    "label": "Main buttons",
+    "tab": "Light colours",
+    "default": "#eea158",
+    "token": "--roost-light-primary"
+  },
+  "lightMark": {
+    "type": "color",
+    "label": "Links and marks",
+    "tab": "Light colours",
+    "default": "#8c4f02",
+    "token": "--roost-light-mark"
+  },
+  "lightFrame": {
+    "type": "color",
+    "label": "Frame around what you are on",
+    "tab": "Light colours",
+    "default": "#098872",
+    "token": "--roost-light-frame"
+  },
+  "lightRunning": {
+    "type": "color",
+    "label": "Running, start",
+    "tab": "Light colours",
+    "default": "#006d3c",
+    "token": "--roost-light-running"
+  },
+  "lightWaiting": {
+    "type": "color",
+    "label": "Starting, warnings",
+    "tab": "Light colours",
+    "default": "#785c00",
+    "token": "--roost-light-waiting"
+  },
+  "lightDanger": {
+    "type": "color",
+    "label": "Danger, stop, delete",
+    "tab": "Light colours",
+    "default": "#af2938",
+    "token": "--roost-light-danger"
+  },
+  "lightChart1": {
+    "type": "color",
+    "label": "First line",
+    "tab": "Light colours",
+    "default": "#965813",
+    "token": "--roost-light-chart1"
+  },
+  "lightChart2": {
+    "type": "color",
+    "label": "Second line",
+    "tab": "Light colours",
+    "default": "#057b67",
+    "token": "--roost-light-chart2"
+  },
+  "lightConsole": {
+    "type": "color",
+    "label": "Background",
+    "tab": "Light colours",
+    "default": "#222234",
+    "token": "--roost-light-console"
+  },
+  "lightConsoleText": {
+    "type": "color",
+    "label": "Text",
+    "tab": "Light colours",
+    "default": "#e1e2eb",
+    "token": "--roost-light-consoletext"
+  },
+  "worldBlocksSky": {
+    "type": "color",
+    "label": "Blocks, sky",
+    "tab": "World colours",
+    "default": "#7fb0d2",
+    "token": "--world-blocks-sky"
+  },
+  "worldBlocksNear": {
+    "type": "color",
+    "label": "Blocks, ground",
+    "tab": "World colours",
+    "default": "#1e3a3c",
+    "token": "--world-blocks-near"
+  },
+  "worldBlocksSun": {
+    "type": "color",
+    "label": "Blocks, sun",
+    "tab": "World colours",
+    "default": "#ffe3a0",
+    "token": "--world-blocks-sun"
+  },
+  "worldBlocksLife": {
+    "type": "color",
+    "label": "Blocks, plants and life",
+    "tab": "World colours",
+    "default": "#7dbb6a",
+    "token": "--world-blocks-life"
+  },
+  "worldBlocksLamp": {
+    "type": "color",
+    "label": "Blocks, lamps",
+    "tab": "World colours",
+    "default": "#ffd07a",
+    "token": "--world-blocks-lamp"
+  },
+  "worldFjordSky": {
+    "type": "color",
+    "label": "Fjord, sky",
+    "tab": "World colours",
+    "default": "#6f86b8",
+    "token": "--world-fjord-sky"
+  },
+  "worldFjordNear": {
+    "type": "color",
+    "label": "Fjord, ground",
+    "tab": "World colours",
+    "default": "#141f38",
+    "token": "--world-fjord-near"
+  },
+  "worldFjordSun": {
+    "type": "color",
+    "label": "Fjord, sun",
+    "tab": "World colours",
+    "default": "#fbe9d2",
+    "token": "--world-fjord-sun"
+  },
+  "worldFjordLife": {
+    "type": "color",
+    "label": "Fjord, plants and life",
+    "tab": "World colours",
+    "default": "#7fc4b4",
+    "token": "--world-fjord-life"
+  },
+  "worldFjordLamp": {
+    "type": "color",
+    "label": "Fjord, lamps",
+    "tab": "World colours",
+    "default": "#ffc06b",
+    "token": "--world-fjord-lamp"
+  },
+  "worldWastesSky": {
+    "type": "color",
+    "label": "Wastes, sky",
+    "tab": "World colours",
+    "default": "#d99b6c",
+    "token": "--world-wastes-sky"
+  },
+  "worldWastesNear": {
+    "type": "color",
+    "label": "Wastes, ground",
+    "tab": "World colours",
+    "default": "#3a1f28",
+    "token": "--world-wastes-near"
+  },
+  "worldWastesSun": {
+    "type": "color",
+    "label": "Wastes, sun",
+    "tab": "World colours",
+    "default": "#ffe0a8",
+    "token": "--world-wastes-sun"
+  },
+  "worldWastesLife": {
+    "type": "color",
+    "label": "Wastes, plants and life",
+    "tab": "World colours",
+    "default": "#b8a05a",
+    "token": "--world-wastes-life"
+  },
+  "worldWastesLamp": {
+    "type": "color",
+    "label": "Wastes, lamps",
+    "tab": "World colours",
+    "default": "#ffd98a",
+    "token": "--world-wastes-lamp"
+  },
+  "worldCitySky": {
+    "type": "color",
+    "label": "City, sky",
+    "tab": "World colours",
+    "default": "#5f5492",
+    "token": "--world-city-sky"
+  },
+  "worldCityNear": {
+    "type": "color",
+    "label": "City, ground",
+    "tab": "World colours",
+    "default": "#17162f",
+    "token": "--world-city-near"
+  },
+  "worldCitySun": {
+    "type": "color",
+    "label": "City, sun",
+    "tab": "World colours",
+    "default": "#ffb38a",
+    "token": "--world-city-sun"
+  },
+  "worldCityLife": {
+    "type": "color",
+    "label": "City, plants and life",
+    "tab": "World colours",
+    "default": "#f5827a",
+    "token": "--world-city-life"
+  },
+  "worldCityLamp": {
+    "type": "color",
+    "label": "City, lamps",
+    "tab": "World colours",
+    "default": "#ffd98a",
+    "token": "--world-city-lamp"
+  },
+  "worldJungleSky": {
+    "type": "color",
+    "label": "Jungle, sky",
+    "tab": "World colours",
+    "default": "#8abb9f",
+    "token": "--world-jungle-sky"
+  },
+  "worldJungleNear": {
+    "type": "color",
+    "label": "Jungle, ground",
+    "tab": "World colours",
+    "default": "#0f2c2c",
+    "token": "--world-jungle-near"
+  },
+  "worldJungleSun": {
+    "type": "color",
+    "label": "Jungle, sun",
+    "tab": "World colours",
+    "default": "#fff0b8",
+    "token": "--world-jungle-sun"
+  },
+  "worldJungleLife": {
+    "type": "color",
+    "label": "Jungle, plants and life",
+    "tab": "World colours",
+    "default": "#74b866",
+    "token": "--world-jungle-life"
+  },
+  "worldJungleLamp": {
+    "type": "color",
+    "label": "Jungle, lamps",
+    "tab": "World colours",
+    "default": "#f59a62",
+    "token": "--world-jungle-lamp"
+  },
+  "worldOrbitSky": {
+    "type": "color",
+    "label": "Orbit, sky",
+    "tab": "World colours",
+    "default": "#23264a",
+    "token": "--world-orbit-sky"
+  },
+  "worldOrbitNear": {
+    "type": "color",
+    "label": "Orbit, ground",
+    "tab": "World colours",
+    "default": "#4d5079",
+    "token": "--world-orbit-near"
+  },
+  "worldOrbitSun": {
+    "type": "color",
+    "label": "Orbit, sun",
+    "tab": "World colours",
+    "default": "#ffe6bd",
+    "token": "--world-orbit-sun"
+  },
+  "worldOrbitLife": {
+    "type": "color",
+    "label": "Orbit, plants and life",
+    "tab": "World colours",
+    "default": "#6fa8d8",
+    "token": "--world-orbit-life"
+  },
+  "worldOrbitLamp": {
+    "type": "color",
+    "label": "Orbit, lamps",
+    "tab": "World colours",
+    "default": "#ffc06b",
+    "token": "--world-orbit-lamp"
+  },
+  "worldCavernSky": {
+    "type": "color",
+    "label": "Cavern, sky",
+    "tab": "World colours",
+    "default": "#443867",
+    "token": "--world-cavern-sky"
+  },
+  "worldCavernNear": {
+    "type": "color",
+    "label": "Cavern, ground",
+    "tab": "World colours",
+    "default": "#151329",
+    "token": "--world-cavern-near"
+  },
+  "worldCavernSun": {
+    "type": "color",
+    "label": "Cavern, sun",
+    "tab": "World colours",
+    "default": "#d8f0ff",
+    "token": "--world-cavern-sun"
+  },
+  "worldCavernLife": {
+    "type": "color",
+    "label": "Cavern, plants and life",
+    "tab": "World colours",
+    "default": "#6fd0c8",
+    "token": "--world-cavern-life"
+  },
+  "worldCavernLamp": {
+    "type": "color",
+    "label": "Cavern, lamps",
+    "tab": "World colours",
+    "default": "#ffb86b",
+    "token": "--world-cavern-lamp"
+  },
+  "worldWorksSky": {
+    "type": "color",
+    "label": "Works, sky",
+    "tab": "World colours",
+    "default": "#c49c8a",
+    "token": "--world-works-sky"
+  },
+  "worldWorksNear": {
+    "type": "color",
+    "label": "Works, ground",
+    "tab": "World colours",
+    "default": "#2b2530",
+    "token": "--world-works-near"
+  },
+  "worldWorksSun": {
+    "type": "color",
+    "label": "Works, sun",
+    "tab": "World colours",
+    "default": "#ffe2b0",
+    "token": "--world-works-sun"
+  },
+  "worldWorksLife": {
+    "type": "color",
+    "label": "Works, plants and life",
+    "tab": "World colours",
+    "default": "#e0784f",
+    "token": "--world-works-life"
+  },
+  "worldWorksLamp": {
+    "type": "color",
+    "label": "Works, lamps",
+    "tab": "World colours",
+    "default": "#ffd07a",
+    "token": "--world-works-lamp"
+  },
+  "worldSignalSky": {
+    "type": "color",
+    "label": "Signal, sky",
+    "tab": "World colours",
+    "default": "#2a4060",
+    "token": "--world-signal-sky"
+  },
+  "worldSignalNear": {
+    "type": "color",
+    "label": "Signal, ground",
+    "tab": "World colours",
+    "default": "#101b2d",
+    "token": "--world-signal-near"
+  },
+  "worldSignalSun": {
+    "type": "color",
+    "label": "Signal, sun",
+    "tab": "World colours",
+    "default": "#fff0cc",
+    "token": "--world-signal-sun"
+  },
+  "worldSignalLife": {
+    "type": "color",
+    "label": "Signal, plants and life",
+    "tab": "World colours",
+    "default": "#5cc4b0",
+    "token": "--world-signal-life"
+  },
+  "worldSignalLamp": {
+    "type": "color",
+    "label": "Signal, lamps",
+    "tab": "World colours",
+    "default": "#ffbf66",
+    "token": "--world-signal-lamp"
+  },
+  "worldCircuitSky": {
+    "type": "color",
+    "label": "Race track, sky",
+    "tab": "World colours",
+    "default": "#8cb8d8",
+    "token": "--world-circuit-sky"
+  },
+  "worldCircuitNear": {
+    "type": "color",
+    "label": "Race track, ground",
+    "tab": "World colours",
+    "default": "#262b40",
+    "token": "--world-circuit-near"
+  },
+  "worldCircuitSun": {
+    "type": "color",
+    "label": "Race track, sun",
+    "tab": "World colours",
+    "default": "#fff2d6",
+    "token": "--world-circuit-sun"
+  },
+  "worldCircuitLife": {
+    "type": "color",
+    "label": "Race track, plants and life",
+    "tab": "World colours",
+    "default": "#6fae72",
+    "token": "--world-circuit-life"
+  },
+  "worldCircuitLamp": {
+    "type": "color",
+    "label": "Race track, lamps",
+    "tab": "World colours",
+    "default": "#f5806a",
+    "token": "--world-circuit-lamp"
+  },
+  "worldIsleSky": {
+    "type": "color",
+    "label": "Islands, sky",
+    "tab": "World colours",
+    "default": "#8fcfd6",
+    "token": "--world-isle-sky"
+  },
+  "worldIsleNear": {
+    "type": "color",
+    "label": "Islands, ground",
+    "tab": "World colours",
+    "default": "#103a44",
+    "token": "--world-isle-near"
+  },
+  "worldIsleSun": {
+    "type": "color",
+    "label": "Islands, sun",
+    "tab": "World colours",
+    "default": "#fff0c0",
+    "token": "--world-isle-sun"
+  },
+  "worldIsleLife": {
+    "type": "color",
+    "label": "Islands, plants and life",
+    "tab": "World colours",
+    "default": "#5cb893",
+    "token": "--world-isle-life"
+  },
+  "worldIsleLamp": {
+    "type": "color",
+    "label": "Islands, lamps",
+    "tab": "World colours",
+    "default": "#ff9d66",
+    "token": "--world-isle-lamp"
+  },
+  "worldMeadowSky": {
+    "type": "color",
+    "label": "Meadow, sky",
+    "tab": "World colours",
+    "default": "#9fd6ea",
+    "token": "--world-meadow-sky"
+  },
+  "worldMeadowNear": {
+    "type": "color",
+    "label": "Meadow, ground",
+    "tab": "World colours",
+    "default": "#2c4a4e",
+    "token": "--world-meadow-near"
+  },
+  "worldMeadowSun": {
+    "type": "color",
+    "label": "Meadow, sun",
+    "tab": "World colours",
+    "default": "#fff4cf",
+    "token": "--world-meadow-sun"
+  },
+  "worldMeadowLife": {
+    "type": "color",
+    "label": "Meadow, plants and life",
+    "tab": "World colours",
+    "default": "#7fc56c",
+    "token": "--world-meadow-life"
+  },
+  "worldMeadowLamp": {
+    "type": "color",
+    "label": "Meadow, lamps",
+    "tab": "World colours",
+    "default": "#ff9f80",
+    "token": "--world-meadow-lamp"
+  },
+  "worldSkylandSky": {
+    "type": "color",
+    "label": "Sky islands, sky",
+    "tab": "World colours",
+    "default": "#93b8ee",
+    "token": "--world-skyland-sky"
+  },
+  "worldSkylandNear": {
+    "type": "color",
+    "label": "Sky islands, ground",
+    "tab": "World colours",
+    "default": "#343159",
+    "token": "--world-skyland-near"
+  },
+  "worldSkylandSun": {
+    "type": "color",
+    "label": "Sky islands, sun",
+    "tab": "World colours",
+    "default": "#fff6e2",
+    "token": "--world-skyland-sun"
+  },
+  "worldSkylandLife": {
+    "type": "color",
+    "label": "Sky islands, plants and life",
+    "tab": "World colours",
+    "default": "#79c790",
+    "token": "--world-skyland-life"
+  },
+  "worldSkylandLamp": {
+    "type": "color",
+    "label": "Sky islands, lamps",
+    "tab": "World colours",
+    "default": "#ffcf73",
+    "token": "--world-skyland-lamp"
+  },
+  "worldKeepSky": {
+    "type": "color",
+    "label": "Castle, sky",
+    "tab": "World colours",
+    "default": "#c3b7cf",
+    "token": "--world-keep-sky"
+  },
+  "worldKeepNear": {
+    "type": "color",
+    "label": "Castle, ground",
+    "tab": "World colours",
+    "default": "#2b2440",
+    "token": "--world-keep-near"
+  },
+  "worldKeepSun": {
+    "type": "color",
+    "label": "Castle, sun",
+    "tab": "World colours",
+    "default": "#fff0d2",
+    "token": "--world-keep-sun"
+  },
+  "worldKeepLife": {
+    "type": "color",
+    "label": "Castle, plants and life",
+    "tab": "World colours",
+    "default": "#c2524f",
+    "token": "--world-keep-life"
+  },
+  "worldKeepLamp": {
+    "type": "color",
+    "label": "Castle, lamps",
+    "tab": "World colours",
+    "default": "#ffc768",
+    "token": "--world-keep-lamp"
+  },
+  "worldFarmSky": {
+    "type": "color",
+    "label": "Farm, sky",
+    "tab": "World colours",
+    "default": "#f0bd84",
+    "token": "--world-farm-sky"
+  },
+  "worldFarmNear": {
+    "type": "color",
+    "label": "Farm, ground",
+    "tab": "World colours",
+    "default": "#40302b",
+    "token": "--world-farm-near"
+  },
+  "worldFarmSun": {
+    "type": "color",
+    "label": "Farm, sun",
+    "tab": "World colours",
+    "default": "#fff0c2",
+    "token": "--world-farm-sun"
+  },
+  "worldFarmLife": {
+    "type": "color",
+    "label": "Farm, plants and life",
+    "tab": "World colours",
+    "default": "#9fae52",
+    "token": "--world-farm-life"
+  },
+  "worldFarmLamp": {
+    "type": "color",
+    "label": "Farm, lamps",
+    "tab": "World colours",
+    "default": "#ffd073",
+    "token": "--world-farm-lamp"
+  },
+  "worldRouteSky": {
+    "type": "color",
+    "label": "Long road, sky",
+    "tab": "World colours",
+    "default": "#ee9d86",
+    "token": "--world-route-sky"
+  },
+  "worldRouteNear": {
+    "type": "color",
+    "label": "Long road, ground",
+    "tab": "World colours",
+    "default": "#241f3d",
+    "token": "--world-route-near"
+  },
+  "worldRouteSun": {
+    "type": "color",
+    "label": "Long road, sun",
+    "tab": "World colours",
+    "default": "#ffe9c4",
+    "token": "--world-route-sun"
+  },
+  "worldRouteLife": {
+    "type": "color",
+    "label": "Long road, plants and life",
+    "tab": "World colours",
+    "default": "#e2574f",
+    "token": "--world-route-life"
+  },
+  "worldRouteLamp": {
+    "type": "color",
+    "label": "Long road, lamps",
+    "tab": "World colours",
+    "default": "#ffd98a",
+    "token": "--world-route-lamp"
+  },
+  "worldOutpostSky": {
+    "type": "color",
+    "label": "Outpost, sky",
+    "tab": "World colours",
+    "default": "#d8bd96",
+    "token": "--world-outpost-sky"
+  },
+  "worldOutpostNear": {
+    "type": "color",
+    "label": "Outpost, ground",
+    "tab": "World colours",
+    "default": "#2c2c30",
+    "token": "--world-outpost-near"
+  },
+  "worldOutpostSun": {
+    "type": "color",
+    "label": "Outpost, sun",
+    "tab": "World colours",
+    "default": "#fff2d0",
+    "token": "--world-outpost-sun"
+  },
+  "worldOutpostLife": {
+    "type": "color",
+    "label": "Outpost, plants and life",
+    "tab": "World colours",
+    "default": "#d0673f",
+    "token": "--world-outpost-life"
+  },
+  "worldOutpostLamp": {
+    "type": "color",
+    "label": "Outpost, lamps",
+    "tab": "World colours",
+    "default": "#ffd98a",
+    "token": "--world-outpost-lamp"
+  },
+  "worldDeadtownSky": {
+    "type": "color",
+    "label": "Dead town, sky",
+    "tab": "World colours",
+    "default": "#93a08a",
+    "token": "--world-deadtown-sky"
+  },
+  "worldDeadtownNear": {
+    "type": "color",
+    "label": "Dead town, ground",
+    "tab": "World colours",
+    "default": "#151c1d",
+    "token": "--world-deadtown-near"
+  },
+  "worldDeadtownSun": {
+    "type": "color",
+    "label": "Dead town, sun",
+    "tab": "World colours",
+    "default": "#eef0cf",
+    "token": "--world-deadtown-sun"
+  },
+  "worldDeadtownLife": {
+    "type": "color",
+    "label": "Dead town, plants and life",
+    "tab": "World colours",
+    "default": "#a65a42",
+    "token": "--world-deadtown-life"
+  },
+  "worldDeadtownLamp": {
+    "type": "color",
+    "label": "Dead town, lamps",
+    "tab": "World colours",
+    "default": "#ffb547",
+    "token": "--world-deadtown-lamp"
+  },
+  "worldHauntSky": {
+    "type": "color",
+    "label": "Haunted hill, sky",
+    "tab": "World colours",
+    "default": "#585a86",
+    "token": "--world-haunt-sky"
+  },
+  "worldHauntNear": {
+    "type": "color",
+    "label": "Haunted hill, ground",
+    "tab": "World colours",
+    "default": "#0f0e1c",
+    "token": "--world-haunt-near"
+  },
+  "worldHauntSun": {
+    "type": "color",
+    "label": "Haunted hill, sun",
+    "tab": "World colours",
+    "default": "#ece7cf",
+    "token": "--world-haunt-sun"
+  },
+  "worldHauntLife": {
+    "type": "color",
+    "label": "Haunted hill, plants and life",
+    "tab": "World colours",
+    "default": "#8f9fc4",
+    "token": "--world-haunt-life"
+  },
+  "worldHauntLamp": {
+    "type": "color",
+    "label": "Haunted hill, lamps",
+    "tab": "World colours",
+    "default": "#ffb450",
+    "token": "--world-haunt-lamp"
+  },
+  "worldAvenueSky": {
+    "type": "color",
+    "label": "Night avenue, sky",
+    "tab": "World colours",
+    "default": "#54407f",
+    "token": "--world-avenue-sky"
+  },
+  "worldAvenueNear": {
+    "type": "color",
+    "label": "Night avenue, ground",
+    "tab": "World colours",
+    "default": "#131029",
+    "token": "--world-avenue-near"
+  },
+  "worldAvenueSun": {
+    "type": "color",
+    "label": "Night avenue, sun",
+    "tab": "World colours",
+    "default": "#ffe1ea",
+    "token": "--world-avenue-sun"
+  },
+  "worldAvenueLife": {
+    "type": "color",
+    "label": "Night avenue, plants and life",
+    "tab": "World colours",
+    "default": "#ff7a9e",
+    "token": "--world-avenue-life"
+  },
+  "worldAvenueLamp": {
+    "type": "color",
+    "label": "Night avenue, lamps",
+    "tab": "World colours",
+    "default": "#8fe3f2",
+    "token": "--world-avenue-lamp"
+  },
+  "worldReefSky": {
+    "type": "color",
+    "label": "Reef, sky",
+    "tab": "World colours",
+    "default": "#3f9fb4",
+    "token": "--world-reef-sky"
+  },
+  "worldReefNear": {
+    "type": "color",
+    "label": "Reef, ground",
+    "tab": "World colours",
+    "default": "#08293f",
+    "token": "--world-reef-near"
+  },
+  "worldReefSun": {
+    "type": "color",
+    "label": "Reef, sun",
+    "tab": "World colours",
+    "default": "#e6fbf2",
+    "token": "--world-reef-sun"
+  },
+  "worldReefLife": {
+    "type": "color",
+    "label": "Reef, plants and life",
+    "tab": "World colours",
+    "default": "#ee7f72",
+    "token": "--world-reef-life"
+  },
+  "worldReefLamp": {
+    "type": "color",
+    "label": "Reef, lamps",
+    "tab": "World colours",
+    "default": "#ffcb74",
+    "token": "--world-reef-lamp"
+  },
+  "worldTinkerSky": {
+    "type": "color",
+    "label": "Test field, sky",
+    "tab": "World colours",
+    "default": "#a9cbe4",
+    "token": "--world-tinker-sky"
+  },
+  "worldTinkerNear": {
+    "type": "color",
+    "label": "Test field, ground",
+    "tab": "World colours",
+    "default": "#343d63",
+    "token": "--world-tinker-near"
+  },
+  "worldTinkerSun": {
+    "type": "color",
+    "label": "Test field, sun",
+    "tab": "World colours",
+    "default": "#fff8e4",
+    "token": "--world-tinker-sun"
+  },
+  "worldTinkerLife": {
+    "type": "color",
+    "label": "Test field, plants and life",
+    "tab": "World colours",
+    "default": "#ef7a5c",
+    "token": "--world-tinker-life"
+  },
+  "worldTinkerLamp": {
+    "type": "color",
+    "label": "Test field, lamps",
+    "tab": "World colours",
+    "default": "#ffcf5a",
+    "token": "--world-tinker-lamp"
+  },
+  "worldHarbourSky": {
+    "type": "color",
+    "label": "Harbour, sky",
+    "tab": "World colours",
+    "default": "#a5bfcf",
+    "token": "--world-harbour-sky"
+  },
+  "worldHarbourNear": {
+    "type": "color",
+    "label": "Harbour, ground",
+    "tab": "World colours",
+    "default": "#1b2e44",
+    "token": "--world-harbour-near"
+  },
+  "worldHarbourSun": {
+    "type": "color",
+    "label": "Harbour, sun",
+    "tab": "World colours",
+    "default": "#fff3da",
+    "token": "--world-harbour-sun"
+  },
+  "worldHarbourLife": {
+    "type": "color",
+    "label": "Harbour, plants and life",
+    "tab": "World colours",
+    "default": "#d96b55",
+    "token": "--world-harbour-life"
+  },
+  "worldHarbourLamp": {
+    "type": "color",
+    "label": "Harbour, lamps",
+    "tab": "World colours",
+    "default": "#ffcb78",
+    "token": "--world-harbour-lamp"
+  },
+  "worldNight": {
+    "type": "color",
+    "label": "Night",
+    "tab": "Worlds",
+    "default": "#0d1122",
+    "token": "--world-night"
+  },
+  "worldMoon": {
+    "type": "color",
+    "label": "Moon",
+    "tab": "Worlds",
+    "default": "#cdd6ea",
+    "token": "--world-moon"
+  },
+  "worldLook": {
+    "type": "select",
+    "label": "Colours of the worlds",
+    "tab": "Worlds",
+    "options": {
+      "own": "Of each world",
+      "palette": "Of the palette"
+    },
+    "default": "own",
+    "attribute": "data-roost-worlds"
+  },
+  "worldElse": {
+    "type": "select",
+    "label": "World when the game is not known",
+    "tab": "Worlds",
+    "options": {
+      "own": "Another one for each server",
+      "blocks": "Blocks",
+      "fjord": "Fjord",
+      "wastes": "Wastes",
+      "city": "City",
+      "jungle": "Jungle",
+      "orbit": "Orbit",
+      "cavern": "Cavern",
+      "works": "Works",
+      "signal": "Signal",
+      "circuit": "Race track",
+      "isle": "Islands",
+      "meadow": "Meadow",
+      "skyland": "Sky islands",
+      "keep": "Castle",
+      "farm": "Farm",
+      "route": "Long road",
+      "outpost": "Outpost",
+      "deadtown": "Dead town",
+      "haunt": "Haunted hill",
+      "avenue": "Night avenue",
+      "reef": "Reef",
+      "tinker": "Test field",
+      "harbour": "Harbour"
+    },
+    "default": "own"
+  },
+  "night": {
+    "type": "toggle",
+    "label": "Night while a server is off",
+    "tab": "Worlds",
+    "default": true
+  },
+  "worldSoft": {
+    "type": "number",
+    "label": "Softer in the dark look",
+    "tab": "Worlds",
+    "default": 10,
+    "min": 0,
+    "max": 50,
+    "step": 5,
+    "unit": "%",
+    "token": "--world-soft"
+  },
+  "servers": {
+    "type": "select",
+    "label": "Servers as",
+    "tab": "Servers",
+    "options": {
+      "tiles": "Tiles",
+      "rows": "Wide rows",
+      "split": "One large, a list beside it",
+      "table": "Table",
+      "list": "List without pictures"
+    },
+    "default": "tiles"
+  },
+  "card": {
+    "type": "select",
+    "label": "Tile",
+    "tab": "Servers",
+    "options": {
+      "under": "Words under the picture",
+      "poster": "Poster"
+    },
+    "default": "under"
+  },
+  "stage": {
+    "type": "toggle",
+    "label": "Large picture of the chosen server",
+    "tab": "Servers",
+    "default": true,
+    "help": "On big screens, above the tiles."
+  },
+  "tileSize": {
+    "type": "number",
+    "label": "Size of a tile",
+    "tab": "Servers",
+    "default": 17,
+    "min": 13,
+    "max": 28,
+    "step": 1,
+    "unit": "rem",
+    "token": "--roost-tile"
+  },
+  "tileGap": {
+    "type": "number",
+    "label": "Space between tiles",
+    "tab": "Servers",
+    "default": 1.4,
+    "min": 0.5,
+    "max": 3,
+    "step": 0.1,
+    "unit": "rem",
+    "token": "--roost-gap"
+  },
+  "stageHeight": {
+    "type": "number",
+    "label": "Height of the large picture",
+    "tab": "Servers",
+    "default": 21,
+    "min": 16,
+    "max": 34,
+    "step": 1,
+    "unit": "rem",
+    "token": "--roost-stage"
+  },
+  "headHeight": {
+    "type": "number",
+    "label": "Height of the picture on server pages",
+    "tab": "Servers",
+    "default": 13,
+    "min": 9,
+    "max": 26,
+    "step": 1,
+    "unit": "rem",
+    "token": "--roost-head"
+  },
+  "head": {
+    "type": "select",
+    "label": "Top of server pages",
+    "tab": "Servers",
+    "options": {
+      "plate": "Name on the picture",
+      "bar": "Bar under the picture",
+      "slim": "Low, without a picture"
+    },
+    "default": "plate"
+  },
+  "meters": {
+    "type": "select",
+    "label": "How full",
+    "tab": "Servers",
+    "options": {
+      "blocks": "Blocks",
+      "bar": "Bar",
+      "ring": "Ring",
+      "line": "Last minutes",
+      "none": "Words only"
+    },
+    "default": "blocks",
+    "attribute": "data-roost-meters"
+  },
+  "amounts": {
+    "type": "select",
+    "label": "Numbers say",
+    "tab": "Servers",
+    "options": {
+      "used": "What is used",
+      "of": "Used, and how much there is",
+      "share": "Percent"
+    },
+    "default": "used"
+  },
+  "showAddress": {
+    "type": "toggle",
+    "label": "Address",
+    "tab": "Servers",
+    "default": true
+  },
+  "showCpu": {
+    "type": "toggle",
+    "label": "CPU",
+    "tab": "Servers",
+    "default": true
+  },
+  "showMemory": {
+    "type": "toggle",
+    "label": "Memory",
+    "tab": "Servers",
+    "default": true
+  },
+  "showDisk": {
+    "type": "toggle",
+    "label": "Disk",
+    "tab": "Servers",
+    "default": true
+  },
+  "showNetwork": {
+    "type": "toggle",
+    "label": "Traffic",
+    "tab": "Servers",
+    "default": false
+  },
+  "showUptime": {
+    "type": "toggle",
+    "label": "Running for",
+    "tab": "Servers",
+    "default": false
+  },
+  "showNode": {
+    "type": "toggle",
+    "label": "Machine",
+    "tab": "Servers",
+    "default": false
+  },
+  "showDescription": {
+    "type": "toggle",
+    "label": "Description",
+    "tab": "Servers",
+    "default": false
+  },
+  "rowPicture": {
+    "type": "toggle",
+    "label": "Small pictures",
+    "tab": "Servers",
+    "default": true
+  },
+  "listColumns": {
+    "type": "number",
+    "label": "Beside each other",
+    "tab": "Servers",
+    "default": 2,
+    "min": 1,
+    "max": 4,
+    "step": 1
+  },
+  "folders": {
+    "type": "select",
+    "label": "Who makes them",
+    "tab": "Servers",
+    "options": {
+      "none": "None",
+      "owner": "Yours, for everybody",
+      "person": "Everybody makes their own"
+    },
+    "default": "none"
+  },
+  "menu": {
+    "type": "select",
+    "label": "Menu",
+    "tab": "Menu",
+    "options": {
+      "rail": "Icons only",
+      "tiles": "Tiles, two beside each other",
+      "stack": "Tiles, one below the other",
+      "wide": "List",
+      "top": "On top"
+    },
+    "default": "rail"
+  },
+  "focus": {
+    "type": "toggle",
+    "label": "On a server, in the account and in the admin area, show only what belongs there",
+    "tab": "Menu",
+    "default": true,
+    "help": "An arrow leads back to all servers."
+  },
+  "menuKey": {
+    "type": "number",
+    "label": "Size of the entries",
+    "tab": "Menu",
+    "default": 3,
+    "min": 2.25,
+    "max": 4.5,
+    "step": 0.25,
+    "unit": "rem",
+    "token": "--roost-menu-key"
+  },
+  "menuIcon": {
+    "type": "number",
+    "label": "Size of the icons",
+    "tab": "Menu",
+    "default": 1.35,
+    "min": 1,
+    "max": 2.25,
+    "step": 0.05,
+    "unit": "rem",
+    "token": "--roost-menu-icon"
+  },
+  "menuGap": {
+    "type": "number",
+    "label": "Space between the entries",
+    "tab": "Menu",
+    "default": 0.4,
+    "min": 0,
+    "max": 1,
+    "step": 0.1,
+    "unit": "rem",
+    "token": "--roost-menu-gap"
+  },
+  "menuFace": {
+    "type": "select",
+    "label": "Entries",
+    "tab": "Menu",
+    "options": {
+      "keys": "As keys",
+      "plain": "Without a face"
+    },
+    "default": "keys",
+    "attribute": "data-roost-menuface"
+  },
+  "menuFloat": {
+    "type": "toggle",
+    "label": "Menu with space around it",
+    "tab": "Menu",
+    "default": false,
+    "attribute": "data-roost-float"
+  },
+  "side": {
+    "type": "select",
+    "label": "Side",
+    "tab": "Menu",
+    "options": {
+      "left": "Left",
+      "right": "Right"
+    },
+    "default": "left",
+    "attribute": "data-roost-side"
+  },
+  "mark": {
+    "type": "select",
+    "label": "Open entry",
+    "tab": "Menu",
+    "options": {
+      "fill": "Filled",
+      "frame": "Framed",
+      "text": "Colour only"
+    },
+    "default": "fill",
+    "attribute": "data-roost-mark"
+  },
+  "icons": {
+    "type": "select",
+    "label": "Icons",
+    "tab": "Menu",
+    "options": {
+      "regular": "Regular",
+      "thin": "Thin",
+      "bold": "Bold"
+    },
+    "default": "regular",
+    "attribute": "data-roost-icons"
+  },
+  "logo": {
+    "type": "image",
+    "label": "Logo",
+    "tab": "Menu",
+    "token": "--brand-logo"
+  },
+  "logoHeight": {
+    "type": "number",
+    "label": "Logo height",
+    "tab": "Menu",
+    "default": 32,
+    "min": 20,
+    "max": 64,
+    "step": 4,
+    "unit": "px",
+    "token": "--roost-logo-height"
+  },
+  "depth": {
+    "type": "select",
+    "label": "Tiles and buttons",
+    "tab": "Layout",
+    "options": {
+      "keys": "Keys with an edge",
+      "line": "A line around",
+      "flat": "Flat"
+    },
+    "default": "keys",
+    "attribute": "data-roost-depth"
+  },
+  "edge": {
+    "type": "number",
+    "label": "Height of the edge",
+    "tab": "Layout",
+    "default": 3,
+    "min": 1,
+    "max": 7,
+    "step": 1,
+    "unit": "px",
+    "token": "--roost-edge",
+    "help": "For keys with an edge."
+  },
+  "size": {
+    "type": "number",
+    "label": "Size of everything",
+    "tab": "Layout",
+    "default": 100,
+    "min": 85,
+    "max": 125,
+    "step": 5,
+    "unit": "%",
+    "token": "--roost-size"
+  },
+  "corners": {
+    "type": "number",
+    "label": "Round corners",
+    "tab": "Layout",
+    "default": 0.625,
+    "min": 0.25,
+    "max": 1.25,
+    "step": 0.125,
+    "unit": "rem",
+    "token": "--radius"
+  },
+  "frame": {
+    "type": "number",
+    "label": "Frame around what you are on",
+    "tab": "Layout",
+    "default": 3,
+    "min": 1,
+    "max": 6,
+    "step": 1,
+    "unit": "px",
+    "token": "--roost-frame"
+  },
+  "density": {
+    "type": "select",
+    "label": "Spacing",
+    "tab": "Layout",
+    "options": {
+      "comfortable": "Comfortable",
+      "compact": "Compact"
+    },
+    "default": "comfortable",
+    "attribute": "data-roost-density"
+  },
+  "width": {
+    "type": "select",
+    "label": "Page width",
+    "tab": "Layout",
+    "options": {
+      "normal": "Normal",
+      "narrow": "Narrow",
+      "full": "Full"
+    },
+    "default": "normal",
+    "attribute": "data-roost-width"
+  },
+  "font": {
+    "type": "select",
+    "label": "Text",
+    "tab": "Type",
+    "options": {
+      "rubik": "Rubik",
+      "panel": "The panel's own",
+      "system": "Of the device",
+      "mono": "Typewriter",
+      "inter": "Inter",
+      "manrope": "Manrope",
+      "nunito": "Nunito",
+      "exo": "Exo 2",
+      "space": "Space Grotesk",
+      "archivo": "Archivo",
+      "own1": "Your font 1",
+      "own2": "Your font 2",
+      "own3": "Your font 3",
+      "own4": "Your font 4"
+    },
+    "default": "rubik",
+    "attribute": "data-roost-font"
+  },
+  "headline": {
+    "type": "select",
+    "label": "Headlines",
+    "tab": "Type",
+    "options": {
+      "same": "Like the text",
+      "outfit": "Outfit",
+      "slanted": "Montserrat, slanted",
+      "mono": "Space Mono",
+      "inter": "Inter",
+      "manrope": "Manrope",
+      "nunito": "Nunito",
+      "exo": "Exo 2",
+      "space": "Space Grotesk",
+      "archivo": "Archivo",
+      "oxanium": "Oxanium",
+      "chakra": "Chakra Petch",
+      "fredoka": "Fredoka",
+      "teko": "Teko",
+      "russo": "Russo One",
+      "bungee": "Bungee",
+      "cinzel": "Cinzel",
+      "pixelify": "Pixelify Sans",
+      "press": "Press Start 2P",
+      "jetbrains": "JetBrains Mono",
+      "own1": "Your font 1",
+      "own2": "Your font 2",
+      "own3": "Your font 3",
+      "own4": "Your font 4"
+    },
+    "default": "same",
+    "attribute": "data-roost-headline"
+  },
+  "numberFont": {
+    "type": "select",
+    "label": "Numbers",
+    "tab": "Type",
+    "options": {
+      "same": "Like the text",
+      "inter": "Inter",
+      "manrope": "Manrope",
+      "nunito": "Nunito",
+      "exo": "Exo 2",
+      "space": "Space Grotesk",
+      "archivo": "Archivo",
+      "outfit": "Outfit",
+      "oxanium": "Oxanium",
+      "chakra": "Chakra Petch",
+      "fredoka": "Fredoka",
+      "teko": "Teko",
+      "russo": "Russo One",
+      "bungee": "Bungee",
+      "pixelify": "Pixelify Sans",
+      "press": "Press Start 2P",
+      "jetbrains": "JetBrains Mono",
+      "spacemono": "Space Mono",
+      "own1": "Your font 1",
+      "own2": "Your font 2",
+      "own3": "Your font 3",
+      "own4": "Your font 4"
+    },
+    "default": "same",
+    "attribute": "data-roost-numbers"
+  },
+  "consoleFont": {
+    "type": "select",
+    "label": "Console",
+    "tab": "Type",
+    "options": {
+      "usual": "The panel's own",
+      "jetbrains": "JetBrains Mono",
+      "spacemono": "Space Mono",
+      "own1": "Your font 1",
+      "own2": "Your font 2",
+      "own3": "Your font 3",
+      "own4": "Your font 4"
+    },
+    "default": "usual",
+    "attribute": "data-roost-console"
+  },
+  "textWeight": {
+    "type": "number",
+    "label": "Weight of the text",
+    "tab": "Type",
+    "default": 400,
+    "min": 300,
+    "max": 600,
+    "step": 50,
+    "token": "--roost-weight"
+  },
+  "textLine": {
+    "type": "number",
+    "label": "Height of a line",
+    "tab": "Type",
+    "default": 1,
+    "min": 0.8,
+    "max": 1.5,
+    "step": 0.05,
+    "token": "--roost-line"
+  },
+  "textSpacing": {
+    "type": "number",
+    "label": "Space between letters",
+    "tab": "Type",
+    "default": 0,
+    "min": -0.5,
+    "max": 2,
+    "step": 0.1,
+    "unit": "px",
+    "token": "--roost-letters"
+  },
+  "headSize": {
+    "type": "number",
+    "label": "Size of headlines",
+    "tab": "Type",
+    "default": 100,
+    "min": 70,
+    "max": 200,
+    "step": 5,
+    "unit": "%",
+    "token": "--roost-head-size"
+  },
+  "headWeight": {
+    "type": "number",
+    "label": "Weight of headlines",
+    "tab": "Type",
+    "default": 700,
+    "min": 300,
+    "max": 900,
+    "step": 50,
+    "token": "--roost-head-weight"
+  },
+  "headWidth": {
+    "type": "number",
+    "label": "Width of the letters",
+    "tab": "Type",
+    "default": 100,
+    "min": 62,
+    "max": 125,
+    "step": 1,
+    "unit": "%",
+    "token": "--roost-head-width",
+    "help": "Archivo can do this, and an own font that has widths."
+  },
+  "headSpacing": {
+    "type": "number",
+    "label": "Space between their letters",
+    "tab": "Type",
+    "default": 0,
+    "min": -2,
+    "max": 8,
+    "step": 0.25,
+    "unit": "px",
+    "token": "--roost-head-letters"
+  },
+  "headCase": {
+    "type": "select",
+    "label": "Capitals",
+    "tab": "Type",
+    "options": {
+      "none": "As written",
+      "uppercase": "All large"
+    },
+    "default": "none",
+    "attribute": "data-roost-headcase"
+  },
+  "files": {
+    "type": "select",
+    "label": "Files",
+    "tab": "Layout",
+    "options": {
+      "grid": "Tiles",
+      "list": "List"
+    },
+    "default": "grid",
+    "help": "Everybody can switch for themselves."
+  },
+  "motion": {
+    "type": "select",
+    "label": "Movement",
+    "tab": "Layout",
+    "options": {
+      "calm": "Calm",
+      "lively": "Lively",
+      "none": "None"
+    },
+    "default": "calm",
+    "attribute": "data-roost-motion",
+    "help": "Whoever turned movement off on their device sees none."
+  },
+  "footer": {
+    "type": "text",
+    "label": "Line at the bottom",
+    "tab": "Layout",
+    "maxLength": 120,
+    "default": "",
+    "help": "Empty shows the panel's own line only."
+  },
+  "pattern": {
+    "type": "select",
+    "label": "Pattern",
+    "tab": "Background",
+    "options": {
+      "none": "None",
+      "squares": "Squares",
+      "grid": "Grid",
+      "dots": "Dots",
+      "lines": "Lines",
+      "waves": "Waves"
+    },
+    "default": "none",
+    "attribute": "data-roost-pattern"
+  },
+  "patternStrength": {
+    "type": "number",
+    "label": "Strength",
+    "tab": "Background",
+    "default": 5,
+    "min": 2,
+    "max": 30,
+    "step": 1,
+    "unit": "%",
+    "token": "--roost-pattern-strength"
+  },
+  "picture": {
+    "type": "image",
+    "label": "Picture",
+    "tab": "Background",
+    "token": "--roost-picture"
+  },
+  "pictureDim": {
+    "type": "number",
+    "label": "Cover the picture",
+    "tab": "Background",
+    "default": 80,
+    "min": 0,
+    "max": 95,
+    "step": 5,
+    "unit": "%",
+    "token": "--roost-picture-dim",
+    "help": "How much of the page colour lies over it, so text stays readable."
+  },
+  "signin": {
+    "type": "select",
+    "label": "Page",
+    "tab": "Sign-in",
+    "options": {
+      "side": "Picture beside the form",
+      "middle": "Picture behind everything"
+    },
+    "default": "side"
+  },
+  "signinForm": {
+    "type": "select",
+    "label": "Place of the form",
+    "tab": "Sign-in",
+    "options": {
+      "tl": "Top left",
+      "tc": "Top",
+      "tr": "Top right",
+      "ml": "Left",
+      "mc": "Middle",
+      "mr": "Right",
+      "bl": "Bottom left",
+      "bc": "Bottom",
+      "br": "Bottom right"
+    },
+    "default": "mr"
+  },
+  "signinWords": {
+    "type": "select",
+    "label": "Place of the words",
+    "tab": "Sign-in",
+    "options": {
+      "tl": "Top left",
+      "tc": "Top",
+      "tr": "Top right",
+      "ml": "Left",
+      "mc": "Middle",
+      "mr": "Right",
+      "bl": "Bottom left",
+      "bc": "Bottom",
+      "br": "Bottom right",
+      "form": "Above the form",
+      "none": "Nowhere"
+    },
+    "default": "bl"
+  },
+  "signinFace": {
+    "type": "select",
+    "label": "Form",
+    "tab": "Sign-in",
+    "options": {
+      "box": "On a tile",
+      "bare": "Only the fields"
+    },
+    "default": "box",
+    "help": "Behind a picture it always stands on a tile, so it stays readable."
+  },
+  "signinWidth": {
+    "type": "number",
+    "label": "Width of the form",
+    "tab": "Sign-in",
+    "default": 27,
+    "min": 20,
+    "max": 38,
+    "step": 1,
+    "unit": "rem",
+    "token": "--roost-signin-width"
+  },
+  "signinSplit": {
+    "type": "number",
+    "label": "Width of the picture",
+    "tab": "Sign-in",
+    "default": 56,
+    "min": 30,
+    "max": 72,
+    "step": 2,
+    "unit": "%",
+    "token": "--roost-signin-split",
+    "help": "When it stands beside the form."
+  },
+  "signinSize": {
+    "type": "number",
+    "label": "Size of the title",
+    "tab": "Sign-in",
+    "default": 2.25,
+    "min": 1.25,
+    "max": 6,
+    "step": 0.25,
+    "unit": "rem",
+    "token": "--roost-signin-title"
+  },
+  "signinPlate": {
+    "type": "toggle",
+    "label": "Words on a plate",
+    "tab": "Sign-in",
+    "default": true
+  },
+  "signinMood": {
+    "type": "select",
+    "label": "Time in the world",
+    "tab": "Sign-in",
+    "options": {
+      "day": "Day",
+      "dawn": "Dawn",
+      "night": "Night"
+    },
+    "default": "day"
+  },
+  "signinDim": {
+    "type": "number",
+    "label": "Cover the picture",
+    "tab": "Sign-in",
+    "default": 0,
+    "min": 0,
+    "max": 80,
+    "step": 5,
+    "unit": "%",
+    "token": "--roost-signin-dim"
+  },
+  "signinWorld": {
+    "type": "select",
+    "label": "World",
+    "tab": "Sign-in",
+    "options": {
+      "blocks": "Blocks",
+      "fjord": "Fjord",
+      "wastes": "Wastes",
+      "city": "City",
+      "jungle": "Jungle",
+      "orbit": "Orbit",
+      "cavern": "Cavern",
+      "works": "Works",
+      "signal": "Signal",
+      "circuit": "Race track",
+      "isle": "Islands",
+      "meadow": "Meadow",
+      "skyland": "Sky islands",
+      "keep": "Castle",
+      "farm": "Farm",
+      "route": "Long road",
+      "outpost": "Outpost",
+      "deadtown": "Dead town",
+      "haunt": "Haunted hill",
+      "avenue": "Night avenue",
+      "reef": "Reef",
+      "tinker": "Test field",
+      "harbour": "Harbour"
+    },
+    "default": "fjord"
+  },
+  "signinTitle": {
+    "type": "text",
+    "label": "Title",
+    "tab": "Sign-in",
+    "maxLength": 60,
+    "default": "",
+    "help": "Empty shows the panel's name."
+  },
+  "signinText": {
+    "type": "text",
+    "label": "Text",
+    "tab": "Sign-in",
+    "maxLength": 200,
+    "default": ""
+  },
+  "signinHello": {
+    "type": "text",
+    "label": "Title of the form",
+    "tab": "Sign-in",
+    "maxLength": 40,
+    "default": "",
+    "help": "Empty shows \"Sign in\"."
+  },
+  "signinButton": {
+    "type": "text",
+    "label": "Word on the button",
+    "tab": "Sign-in",
+    "maxLength": 30,
+    "default": "",
+    "help": "Empty shows \"Sign in\"."
+  },
+  "signinPicture": {
+    "type": "image",
+    "label": "Own picture instead of the world",
+    "tab": "Sign-in",
+    "token": "--roost-signin-picture"
+  },
+  "shot01": {
+    "type": "image",
+    "label": "Picture 01",
+    "tab": "Pictures",
+    "token": "--roost-shot-01"
+  },
+  "shot02": {
+    "type": "image",
+    "label": "Picture 02",
+    "tab": "Pictures",
+    "token": "--roost-shot-02"
+  },
+  "shot03": {
+    "type": "image",
+    "label": "Picture 03",
+    "tab": "Pictures",
+    "token": "--roost-shot-03"
+  },
+  "shot04": {
+    "type": "image",
+    "label": "Picture 04",
+    "tab": "Pictures",
+    "token": "--roost-shot-04"
+  },
+  "shot05": {
+    "type": "image",
+    "label": "Picture 05",
+    "tab": "Pictures",
+    "token": "--roost-shot-05"
+  },
+  "shot06": {
+    "type": "image",
+    "label": "Picture 06",
+    "tab": "Pictures",
+    "token": "--roost-shot-06"
+  },
+  "shot07": {
+    "type": "image",
+    "label": "Picture 07",
+    "tab": "Pictures",
+    "token": "--roost-shot-07"
+  },
+  "shot08": {
+    "type": "image",
+    "label": "Picture 08",
+    "tab": "Pictures",
+    "token": "--roost-shot-08"
+  },
+  "shot09": {
+    "type": "image",
+    "label": "Picture 09",
+    "tab": "Pictures",
+    "token": "--roost-shot-09"
+  },
+  "shot10": {
+    "type": "image",
+    "label": "Picture 10",
+    "tab": "Pictures",
+    "token": "--roost-shot-10"
+  },
+  "shot11": {
+    "type": "image",
+    "label": "Picture 11",
+    "tab": "Pictures",
+    "token": "--roost-shot-11"
+  },
+  "shot12": {
+    "type": "image",
+    "label": "Picture 12",
+    "tab": "Pictures",
+    "token": "--roost-shot-12"
+  },
+  "shot13": {
+    "type": "image",
+    "label": "Picture 13",
+    "tab": "Pictures",
+    "token": "--roost-shot-13"
+  },
+  "shot14": {
+    "type": "image",
+    "label": "Picture 14",
+    "tab": "Pictures",
+    "token": "--roost-shot-14"
+  },
+  "shot15": {
+    "type": "image",
+    "label": "Picture 15",
+    "tab": "Pictures",
+    "token": "--roost-shot-15"
+  },
+  "shot16": {
+    "type": "image",
+    "label": "Picture 16",
+    "tab": "Pictures",
+    "token": "--roost-shot-16"
+  },
+  "windows": {
+    "type": "toggle",
+    "label": "Floating windows",
+    "tab": "Tools",
+    "default": true
+  },
+  "shortcuts": {
+    "type": "toggle",
+    "label": "Keyboard shortcuts",
+    "tab": "Tools",
+    "default": true
+  }
+}

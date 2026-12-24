@@ -1,0 +1,1506 @@
+/* The panel's stylesheet first, then Roost. Tailwind classes work in every file under src. See DESIGN.md. */
+@import '@pterodactyl/sdk/theme-entry.css';
+@import './fonts.css';
+@import './type.css';
+@import './colors.css';
+
+:root {
+    --font-sans: 'Rubik', system-ui, sans-serif;
+    --font-header: var(--font-sans);
+    --radius: 0.625rem;
+    --layout-content-width: 88rem;
+    --layout-sidebar-width: 15rem;
+    --roost-rail: calc(var(--roost-menu-key, 3rem) + 1.25rem);
+    --roost-move: 130ms;
+    --roost-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+    --roost-stroke: 2;
+    /* How far a key stands out, and how thick the frame is. */
+    --edge: var(--roost-edge, 3px);
+    --frame: var(--roost-frame, 3px);
+    --shadow-navigation-active: inset 0 -3px 0 var(--accent);
+    --shadow-progress: none;
+}
+
+html {
+    font-size: var(--roost-size, 100%);
+}
+body {
+    font-weight: var(--roost-weight, 400);
+    letter-spacing: var(--roost-letters, normal);
+}
+/* The height of a line comes with the size of the text. The owner's share changes them all. */
+:root:root {
+    --text-xs--line-height: calc(var(--roost-line, 1) * 1.3333);
+    --text-sm--line-height: calc(var(--roost-line, 1) * 1.4286);
+    --text-base--line-height: calc(var(--roost-line, 1) * 1.5);
+    --text-lg--line-height: calc(var(--roost-line, 1) * 1.5556);
+}
+
+/* The panel's names for the owner's colours. */
+.dark,
+.light {
+    --background: var(--c-background);
+    --card: var(--c-surface);
+    --popover: var(--c-raised);
+    --sidebar: var(--c-menu);
+    --border: var(--c-line);
+    --foreground: var(--c-text);
+    --muted-foreground: var(--c-quiet);
+    --primary: var(--c-primary);
+    --accent: var(--c-mark);
+    --success: var(--c-running);
+    --warning: var(--c-waiting);
+    --caution: var(--c-waiting);
+    --destructive: var(--c-danger);
+    --chart-1: var(--c-chart1);
+    --chart-2: var(--c-chart2);
+    --terminal-background: var(--c-console);
+    --terminal-foreground: var(--c-consoletext);
+    --card-foreground: var(--foreground);
+    --popover-foreground: var(--foreground);
+    --secondary: var(--popover);
+    --secondary-foreground: var(--foreground);
+    --muted: var(--popover);
+    --sunken: var(--background);
+    --input: var(--background);
+    --input-border: var(--border);
+    --ring: var(--c-frame);
+    --primary-foreground: #14141c;
+    --accent-foreground: #14141c;
+    --success-foreground: #14141c;
+    --warning-foreground: #14141c;
+    --caution-foreground: #14141c;
+    --destructive-foreground: #14141c;
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--popover);
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+    --theme-color: var(--sidebar);
+}
+/* Text on a colour of the owner's choice: dark on bright ones, white on dark ones. */
+@supports (color: oklch(from red calc(l - 1) 0 0)) {
+    .dark,
+    .light {
+        --primary-foreground: oklch(from var(--primary) clamp(0.2, (0.64 - l) * 1000, 1) 0 0);
+        --accent-foreground: oklch(from var(--accent) clamp(0.2, (0.64 - l) * 1000, 1) 0 0);
+        --success-foreground: oklch(from var(--success) clamp(0.2, (0.64 - l) * 1000, 1) 0 0);
+        --warning-foreground: oklch(from var(--warning) clamp(0.2, (0.64 - l) * 1000, 1) 0 0);
+        --caution-foreground: var(--warning-foreground);
+        --destructive-foreground: oklch(from var(--destructive) clamp(0.2, (0.64 - l) * 1000, 1) 0 0);
+    }
+}
+
+/* Choices of the owner */
+[data-roost-font='panel'] {
+    --font-sans: 'IBM Plex Sans', 'Roboto', system-ui, sans-serif;
+}
+[data-roost-font='system'] {
+    --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+[data-roost-font='mono'] {
+    --font-sans: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
+}
+[data-roost-headcase='uppercase'] {
+    --head-case: uppercase;
+}
+[data-roost-density='compact'] {
+    --spacing: 0.215rem;
+}
+[data-roost-width='narrow'] {
+    --layout-content-width: 68rem;
+}
+[data-roost-width='full'] {
+    --layout-content-width: 160rem;
+}
+[data-roost-icons='thin'] {
+    --roost-stroke: 1.5;
+}
+[data-roost-icons='bold'] {
+    --roost-stroke: 2.6;
+}
+[data-roost-motion='lively'] {
+    --roost-move: 240ms;
+    --roost-ease: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-roost-motion='none'] {
+    --roost-move: 0ms;
+}
+[data-roost-depth='line'],
+[data-roost-depth='flat'] {
+    --edge: 0px;
+}
+
+/* ---------- Worlds ---------- */
+.roost-world {
+    --night: var(--world-night, #0d1122);
+    --dark: 0%;
+    --moon: 0%;
+    --lit: 100%;
+    --sky: color-mix(in oklab, var(--night) var(--dark), var(--w-sky));
+    --near: color-mix(in oklab, var(--night) calc(var(--dark) * 0.75), var(--w-near));
+    --life: color-mix(in oklab, var(--near) calc(var(--dark) * 0.85), var(--w-life));
+    --sun: color-mix(in oklab, var(--world-moon, #cdd6ea) var(--moon), var(--w-sun));
+    --lamp: color-mix(in oklab, var(--w-lamp) var(--lit), var(--near));
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+svg.roost-world {
+    background: var(--sky);
+    transition: background-color calc(var(--roost-move) * 9) ease-in-out;
+}
+.roost-world path {
+    transition:
+        fill calc(var(--roost-move) * 9) ease-in-out,
+        stroke calc(var(--roost-move) * 9) ease-in-out;
+}
+.dark .roost-world {
+    --dark: var(--world-soft, 10%);
+}
+.roost-world[data-mood='dawn'],
+.roost-world[data-mood='dusk'] {
+    --dark: 40%;
+    --moon: 25%;
+}
+.roost-world[data-mood='night'] {
+    --dark: 74%;
+    --moon: 100%;
+    --lit: 8%;
+}
+/* Every world in the colours of the palette, for a panel of one piece. */
+[data-roost-worlds='palette'] .roost-world {
+    --w-sky: color-mix(in oklab, var(--c-primary) 46%, var(--c-raised));
+    --w-near: color-mix(in oklab, var(--c-menu) 82%, black);
+    --w-sun: color-mix(in oklab, var(--c-primary) 45%, white);
+    --w-life: var(--c-frame);
+    --w-lamp: color-mix(in oklab, var(--c-primary) 70%, white);
+}
+img.roost-world {
+    transition: filter calc(var(--roost-move) * 9) ease-in-out;
+}
+img.roost-world[data-mood='night'] {
+    filter: brightness(0.4) saturate(0.35);
+}
+img.roost-world:is([data-mood='dawn'], [data-mood='dusk']) {
+    filter: brightness(0.7) saturate(0.8);
+}
+
+@layer components {
+    .roost svg.lucide {
+        stroke-width: var(--roost-stroke);
+    }
+    .roost-logo {
+        height: var(--roost-logo-height, 32px);
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+    }
+
+    /* ---------- Keys ---------- */
+    .roost-box,
+    .roost-key {
+        border: 1px solid var(--border);
+        border-radius: calc(var(--radius) * 1.3);
+        background: var(--card);
+        box-shadow: 0 var(--edge) 0 var(--border);
+    }
+    [data-roost-depth='flat'] :is(.roost-box, .roost-key) {
+        border-color: transparent;
+    }
+    .roost-key {
+        --face: var(--card);
+        --ink: var(--foreground);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: var(--radius);
+        border-color: color-mix(in oklab, var(--ink) 16%, var(--face));
+        background: var(--face);
+        box-shadow: 0 var(--edge) 0 color-mix(in oklab, var(--ink) 26%, var(--face));
+        color: var(--ink);
+        font-size: 0.8125rem;
+        font-weight: 500;
+        line-height: 1.1;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+            background-color var(--roost-move) ease-out,
+            color var(--roost-move) ease-out,
+            translate var(--roost-move) var(--roost-ease),
+            box-shadow var(--roost-move) var(--roost-ease);
+    }
+    .roost-key:hover:not(:disabled) {
+        background: color-mix(in oklab, var(--ink) 9%, var(--face));
+    }
+    .roost-key:active:not(:disabled),
+    .roost-key[aria-pressed='true'] {
+        translate: 0 var(--edge);
+        box-shadow: 0 0 0 transparent;
+    }
+    .roost-key.roost-key:disabled {
+        --face: color-mix(in oklab, var(--foreground) 5%, var(--card));
+        --ink: color-mix(in oklab, var(--muted-foreground) 62%, var(--card));
+        cursor: default;
+    }
+    .roost-key[data-tone='go'] {
+        --face: var(--success);
+        --ink: var(--success-foreground);
+    }
+    .roost-key[data-tone='main'] {
+        --face: var(--primary);
+        --ink: var(--primary-foreground);
+    }
+    .roost-key[data-tone='stop'] {
+        --ink: var(--destructive);
+    }
+    /* Square, the icon over its word */
+    .roost-key[data-shape='square'] {
+        flex-direction: column;
+        min-width: 4.75rem;
+        padding-inline: 0.625rem;
+        height: 4.25rem;
+        gap: 0.4rem;
+    }
+
+    /* ---------- Menu ---------- */
+    .roost-item {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: calc(var(--spacing) * 3);
+        min-height: calc(var(--spacing) * 9.5);
+        padding-inline: calc(var(--spacing) * 3);
+        border-radius: var(--radius);
+        color: var(--muted-foreground);
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 1.25rem;
+        text-align: start;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+            background-color var(--roost-move) ease-out,
+            color var(--roost-move) ease-out,
+            translate var(--roost-move) var(--roost-ease),
+            box-shadow var(--roost-move) var(--roost-ease),
+            scale var(--roost-move) var(--roost-ease);
+    }
+    .roost-item:hover {
+        background: var(--sidebar-accent);
+        color: var(--foreground);
+    }
+    .roost-press:active:not(:disabled),
+    .roost-item:active {
+        scale: 0.97;
+    }
+    .roost-item:is([data-status='active'], [data-inside]),
+    .roost-item[aria-pressed='true'],
+    .roost-item[aria-selected='true'] {
+        color: var(--foreground);
+    }
+    :root:not([data-roost-mark='frame'], [data-roost-mark='text']) .roost-item:is([data-status='active'], [data-inside]):not(.roost-within *, .roost-person) {
+        background: var(--primary);
+        color: var(--primary-foreground);
+    }
+    [data-roost-mark='frame'] .roost-item:is([data-status='active'], [data-inside]) {
+        outline: var(--frame) solid var(--ring);
+        outline-offset: calc(var(--frame) * -1);
+    }
+    /* Inside an area its page is what counts, so the way there only keeps the colour. */
+    .roost-within .roost-item:is([data-status='active'], [data-inside]),
+    .roost-person[data-status='active'] {
+        color: var(--accent);
+    }
+    [data-roost-mark='text'] .roost-item:is([data-status='active'], [data-inside]) {
+        color: var(--accent);
+    }
+
+    /* The person and the tools stay at the lower end while the entries scroll. */
+    /* A long menu scrolls. Its parts never get squeezed over each other. */
+    .roost-scroll > * {
+        flex-shrink: 0;
+    }
+    .roost-scroll .newsx-bell {
+        padding-inline: 0.75rem !important; /* the style of News is in no layer */
+    }
+    .roost-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: var(--border) transparent;
+    }
+
+    /* Two keys beside each other, like the things you carry in a game. */
+    .roost-tiles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: calc(var(--roost-menu-gap, 0.4rem) + var(--edge)) max(var(--roost-menu-gap, 0.4rem), 0.25rem);
+    }
+    .roost-one {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    /* Smaller when all of them would not fit on the screen. */
+    .roost-tiles.roost-one > .roost-item {
+        min-height: clamp(2.75rem, (100dvh - 13rem) / var(--n, 1) - var(--roost-menu-gap, 0.4rem) - var(--edge), var(--roost-menu-key, 3rem) + 0.75rem);
+        gap: 0.15rem;
+        padding-block: 0.15rem;
+    }
+    .roost-tiles > :not(.roost-item) {
+        grid-column: 1 / -1;
+    }
+    .roost-tiles > .roost-item {
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.4rem;
+        min-height: calc(var(--roost-menu-key, 3rem) + 0.75rem);
+        padding: 0.4rem 0.25rem;
+        background: var(--card);
+        box-shadow: 0 var(--edge) 0 var(--border);
+        font-size: 0.75rem;
+        line-height: 1.05;
+        text-align: center;
+    }
+    .roost-item > svg {
+        width: var(--roost-menu-icon, 1.35rem);
+        height: var(--roost-menu-icon, 1.35rem);
+    }
+    /* No key around it: only the open entry has a face. */
+    [data-roost-menuface='plain'] .roost-tiles > .roost-item:not([data-status='active'], :hover) {
+        background: none;
+    }
+    [data-roost-menuface='plain'] .roost-tiles > .roost-item {
+        box-shadow: none;
+    }
+    [data-roost-mark='text'] .roost-tiles > .roost-item:is([data-status='active'], [data-inside]) {
+        color: var(--accent);
+    }
+    .roost-tiles > .roost-item > .roost-title {
+        display: none;
+    }
+    .roost-tiles > .roost-item:hover {
+        background: var(--popover);
+    }
+    .roost-tiles > .roost-item:active,
+    .roost-tiles > .roost-item:is([data-status='active'], [data-inside]) {
+        translate: 0 var(--edge);
+        box-shadow: none;
+        scale: none;
+    }
+
+    /* A menu with icons only shows the name beside the entry under the mouse. */
+    @media (min-width: 64rem) {
+        .roost-rail .roost-item.roost-item {
+            /* Square keys, as large as the owner likes. A little smaller when all of them would not fit on the screen, then they scroll. */
+            --key: clamp(2.25rem, (100dvh - 12.75rem) / var(--n, 1) - var(--roost-menu-gap, 0.4rem) - var(--edge), var(--roost-menu-key, 3rem));
+            width: var(--key);
+            min-height: var(--key);
+            height: var(--key);
+            margin-inline: auto;
+            padding: 0;
+            justify-content: center;
+        }
+        /* The news button of the extension News, in line with the keys. Its styles are in no layer. */
+        .roost-rail .newsx-bar {
+            justify-content: center;
+        }
+        .roost-rail .newsx-bell.newsx-bell {
+            justify-content: center;
+            width: 100%;
+            padding-inline: 0 !important;
+        }
+        .roost-rail nav + nav {
+            border-top: 1px solid var(--border);
+            padding-top: 0.75rem;
+        }
+        .roost-rail .roost-scroll {
+            scrollbar-width: none;
+        }
+        .roost-rail .roost-item .roost-name {
+            /* Fixed without a place of its own: beside its icon, and never cut off by the scrolling menu. */
+            position: fixed;
+            translate: calc((50% + var(--roost-rail) / 2 + 0.4rem) * var(--roost-way, 1));
+            z-index: 60;
+            width: max-content;
+            max-width: 16rem;
+            padding: 0.4rem 0.7rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--popover);
+            color: var(--foreground);
+            font-size: 0.8125rem;
+            line-height: 1.2;
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity var(--roost-move) ease-out;
+        }
+        [data-roost-side='right'] .roost-rail .roost-item .roost-name {
+            translate: calc((-50% - var(--roost-rail) / 2 - 0.4rem) * var(--roost-way, 1));
+        }
+        .roost-rail .roost-item:hover .roost-name,
+        .roost-rail .roost-item:focus-visible .roost-name {
+            opacity: 1;
+        }
+        [data-roost-side='right'] .roost-frame {
+            flex-direction: row-reverse;
+        }
+        /* A menu that stands free, like a tool belt. */
+        [data-roost-float='true'] .roost-side {
+            top: 0.875rem;
+            height: calc(100dvh - 1.75rem);
+            margin: 0.875rem;
+            margin-inline-end: 0;
+            border: 1px solid var(--border);
+            border-radius: calc(var(--radius) * 2);
+        }
+        [data-roost-float='true'][data-roost-side='right'] .roost-side {
+            margin-inline: 0 0.875rem;
+        }
+    }
+
+    /* ---------- Servers ---------- */
+    .roost-worlds {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--roost-tile, 17rem)), 1fr));
+        gap: calc(var(--roost-gap, 1.4rem) + 0.25rem) var(--roost-gap, 1.4rem);
+    }
+    .roost-tile {
+        position: relative;
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        border-radius: calc(var(--radius) * 1.6);
+        background: var(--card);
+        box-shadow: 0 var(--edge) 0 var(--border);
+        outline: var(--frame) solid transparent;
+        outline-offset: 0;
+        transition:
+            outline-color var(--roost-move) ease-out,
+            outline-offset var(--roost-move) var(--roost-ease),
+            translate var(--roost-move) var(--roost-ease);
+    }
+    .roost-tile[data-on='true'],
+    .roost-tile:has(> a:focus-visible) {
+        outline-color: var(--ring);
+        outline-offset: calc(var(--frame) + 1px);
+    }
+    .roost-tile > a {
+        outline: none;
+    }
+    .roost-tile:active:has(> a:active) {
+        translate: 0 var(--edge);
+    }
+    [data-roost-motion='lively'] .roost-tile[data-on='true'] {
+        translate: 0 -4px;
+    }
+    .roost-tile .roost-scene {
+        overflow: hidden;
+        border-radius: calc(var(--radius) * 1.6) calc(var(--radius) * 1.6) 0 0;
+    }
+    .roost-poster.roost-poster {
+        min-height: calc(var(--roost-tile, 17rem) * 1.3);
+        border-radius: calc(var(--radius) * 1.6);
+    }
+    .roost-poster .roost-plate {
+        border-radius: calc(var(--radius) * 1.2);
+    }
+    /* The whole line of a server opens it; its buttons lie above. */
+    .roost-row-link::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+    }
+    .roost-row-link:focus-visible {
+        outline: none;
+    }
+    :is(.roost-strip, .roost-line-of):has(> .roost-row-link:focus-visible, .roost-row-link:focus-visible) {
+        outline: var(--frame) solid var(--ring);
+        outline-offset: -2px;
+    }
+    .roost-strip {
+        transition: border-color var(--roost-move) ease-out;
+    }
+    .roost-strip:hover {
+        border-color: var(--muted-foreground);
+    }
+    .roost-lines {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, max(20rem, (100% - (var(--n, 2) - 1) * var(--roost-gap, 1.4rem)) / var(--n, 2))), 1fr));
+    }
+    .roost-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem);
+        gap: var(--roost-gap, 1.4rem);
+        align-items: start;
+    }
+    .roost-split-large {
+        position: sticky;
+        top: 1rem;
+    }
+    .roost-split-large .roost-stage {
+        height: max(30rem, min(100dvh - 9rem, var(--roost-stage, 21rem) + 14rem));
+        max-height: none;
+    }
+    .roost-folder:not(.roost-split *) + .roost-folder {
+        padding-top: 0.25rem;
+    }
+    .roost-ring-fill {
+        transition: stroke-dasharray calc(var(--roost-move) * 4) ease-out;
+    }
+    .roost-picture {
+        border-radius: calc(var(--radius) * 1.3);
+        color: var(--foreground);
+        text-decoration: none;
+    }
+    .roost-console[data-keys] {
+        outline: 2px solid var(--ring);
+        outline-offset: -2px;
+    }
+    [dir='rtl'] {
+        --roost-way: -1;
+    }
+    [dir='rtl'] [data-ui='switch'][data-part='control'] {
+        scale: -1 1;
+    }
+    /* What a server says and what it is told is written from the left in every language. */
+    .roost-console {
+        direction: ltr;
+    }
+    /* The page decides on which side text lies; a name in other letters still keeps its beginning when it is cut. */
+    [dir='rtl'] .truncate[dir='auto'] {
+        text-align: right;
+    }
+    :where([dir='rtl'] .roost-file-line *) {
+        unicode-bidi: plaintext;
+        text-align: right;
+    }
+    a.roost-picture {
+        transition: scale var(--roost-move) var(--roost-ease);
+    }
+    a.roost-picture:active {
+        scale: 0.985;
+    }
+
+    /* ---------- Pages made of blocks: twelve columns, rows of one rem ---------- */
+    .roost-board {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-auto-rows: 1rem;
+        grid-auto-flow: row dense;
+        margin-inline: -0.5rem;
+        margin-bottom: 1rem;
+    }
+    .roost-cell {
+        position: relative;
+        grid-column: span 12;
+        grid-row: span var(--h);
+        min-width: 0;
+        padding: 0 0.5rem 1rem;
+    }
+    /* Takes no room, but is still measured, so that it comes back when there is something in it again. */
+    .roost-cell[data-empty] {
+        position: absolute;
+        inset-inline: 0;
+        visibility: hidden;
+    }
+    /* A large server with a height of its own is not drawn on small screens: the list gets its place. */
+    .roost-cell:empty {
+        display: none;
+    }
+    .roost-board:has(> .roost-cell[data-kind='stage']:empty) > .roost-cell[data-kind='servers'] {
+        --m: 12 !important;
+        --w: 12 !important;
+    }
+    .roost-cell[data-span='s'] {
+        grid-column: span 6;
+    }
+    @container (min-width: 40rem) {
+        .roost-cell.roost-cell {
+            grid-column: span var(--m);
+        }
+    }
+    @container (min-width: 68rem) {
+        .roost-cell.roost-cell {
+            grid-column: span var(--w);
+        }
+    }
+
+    /* A page of the panel as one of the blocks: the frame around it has the space at the sides already. */
+    .roost-around [data-kind='page'] .page-width {
+        max-width: none;
+        margin-inline: 0;
+    }
+    .roost-around {
+        margin-top: 1rem;
+    }
+
+    /* While somebody arranges them */
+    .roost-arranging .roost-cell[data-empty] {
+        position: relative;
+        visibility: visible;
+        --h: 5 !important;
+    }
+    .roost-grab {
+        position: absolute;
+        inset: -0.25rem 0.25rem 0.75rem;
+        border: 2px dashed var(--muted-foreground);
+        border-radius: calc(var(--radius) * 1.5);
+        cursor: grab;
+        touch-action: none;
+        transition: border-color var(--roost-move) ease-out;
+    }
+    .roost-grab:hover,
+    [data-picked='true'] > .roost-grab,
+    [data-sizing='true'] > .roost-grab,
+    .roost-lifted > .roost-grab {
+        border-style: solid;
+        border-color: var(--ring);
+    }
+    .roost-tag {
+        display: flex;
+        align-items: center;
+        border-radius: calc(var(--radius) * 0.8);
+        background: var(--ring);
+        color: #14141c;
+        font-size: 0.75rem;
+        font-weight: 500;
+        padding: 0.3rem 0.55rem;
+    }
+    .roost-grab > .roost-tag {
+        position: absolute;
+        inset-inline-start: 0.5rem;
+        top: -0.75rem;
+        max-width: calc(100% - 3.5rem);
+        white-space: nowrap;
+        overflow: hidden;
+        opacity: 0;
+        transition: opacity var(--roost-move) ease-out;
+    }
+    .roost-cell:is(:hover, :focus-within, [data-picked='true'], [data-sizing='true'], [data-empty]) > .roost-grab > .roost-tag {
+        opacity: 1;
+    }
+    .roost-away,
+    .roost-grow {
+        position: absolute;
+        z-index: 1;
+        inset-inline-end: 0.75rem;
+        padding: 0.3rem;
+        cursor: pointer;
+    }
+    .roost-cell:not(:hover, :focus-within, [data-picked='true'], [data-sizing='true']) > :is(.roost-away, .roost-grow) {
+        opacity: 0;
+        pointer-events: none;
+    }
+    .roost-cell:is(:hover, [data-picked='true']) {
+        z-index: 2;
+    }
+    .roost-away {
+        top: -0.75rem;
+    }
+    .roost-grow {
+        bottom: 0.5rem;
+        cursor: nwse-resize;
+        touch-action: none;
+    }
+    [dir='rtl'] .roost-grow {
+        cursor: nesw-resize;
+    }
+    [data-dragging] .roost-cell[data-id] {
+        cursor: grabbing;
+    }
+    .roost-lifted {
+        opacity: 0.94;
+        filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.4));
+    }
+    .roost-sorting > .roost-item[data-entry] {
+        cursor: grab;
+        touch-action: none;
+        outline: 1px dashed var(--muted-foreground);
+        outline-offset: -1px;
+    }
+
+    /* ---------- Sign-in ---------- */
+    .roost-spots [data-piece] {
+        cursor: grab;
+        touch-action: none;
+        pointer-events: auto;
+        user-select: none;
+        outline: 2px dashed color-mix(in oklab, var(--ring) 70%, transparent);
+        outline-offset: 8px;
+        border-radius: var(--radius);
+    }
+    .roost-carried {
+        z-index: 2;
+        cursor: grabbing;
+        opacity: 0.92;
+    }
+    .roost-spot-grid {
+        position: fixed;
+        z-index: 1;
+        display: grid;
+        grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+        gap: 0.75rem;
+        padding: 0.75rem;
+        pointer-events: none;
+    }
+    .roost-spot-grid > span {
+        border: 2px dashed color-mix(in oklab, var(--foreground) 45%, transparent);
+        border-radius: calc(var(--radius) * 1.6);
+    }
+    .roost-spot-grid > [data-on] {
+        border: 3px solid var(--ring);
+        background: color-mix(in oklab, var(--ring) 16%, transparent);
+    }
+    .roost-signin-form {
+        max-width: var(--roost-signin-width, 27rem);
+    }
+    /* The longest word fits on one line, in the widest letters too. */
+    .roost-signin-title {
+        font-size: clamp(1rem, var(--roost-signin-title, 2.25rem), 96cqi / (var(--letters, 9) + 1));
+        line-height: 1.05;
+    }
+    /* The panel gives every paragraph the colour of the page. */
+    .roost-signin-words p {
+        color: inherit;
+    }
+    .roost-signin-words[data-plate] {
+        border-radius: calc(var(--radius) * 1.2);
+        background: var(--card);
+        padding: 1.25rem 1.5rem;
+    }
+    .roost-signin-words:not([data-plate], .roost-signin-form *),
+    .roost-signin:not([data-signin='side']) .roost-signin-form .roost-signin-words {
+        color: #fff;
+        text-shadow: 0 2px 14px rgb(0 0 0 / 0.55);
+    }
+    .roost-signin-picture::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--background);
+        opacity: var(--roost-signin-dim, 0%);
+    }
+    .roost-signin-form[data-bare] .roost-box:not([role]) {
+        border: 0;
+        background: none;
+        box-shadow: none;
+        padding-inline: 0;
+    }
+
+    /* Words over a picture always stand on a face of their own. */
+    .roost-plate {
+        border-radius: var(--radius);
+        background: var(--card);
+        color: var(--foreground);
+    }
+    .roost-tile .roost-power {
+        opacity: 0;
+        transition: opacity var(--roost-move) ease-out;
+    }
+    .roost-tile:is([data-on='true'], :focus-within, :hover, [data-off]) .roost-power {
+        opacity: 1;
+    }
+    @media (hover: none) {
+        .roost-tile .roost-power {
+            opacity: 1;
+        }
+    }
+    .roost-stage {
+        position: relative;
+        height: var(--roost-stage, 21rem);
+        max-height: 52dvh;
+        overflow: hidden;
+        border-radius: calc(var(--radius) * 2);
+    }
+    .roost-head {
+        position: relative;
+        min-height: var(--roost-head, 13rem);
+        overflow: hidden;
+        border-radius: calc(var(--radius) * 2);
+    }
+    .roost-head[data-small='true'] {
+        min-height: 6.5rem;
+    }
+    .roost-head[data-slim='true'] {
+        min-height: 0;
+    }
+    .roost-appear {
+        animation: roost-appear calc(var(--roost-move) * 2.5) ease-out;
+    }
+    .roost-enter {
+        animation: roost-enter var(--roost-move) ease-out;
+    }
+
+    /* ---------- Behind the page ---------- */
+    .roost-back {
+        position: fixed;
+        inset: 0;
+        z-index: -10;
+        pointer-events: none;
+        background: var(--roost-picture, none) center / cover no-repeat;
+    }
+    .roost-back::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--background);
+        opacity: var(--roost-picture-dim, 80%);
+    }
+    .roost-back::after {
+        --ink: color-mix(in oklab, var(--foreground) var(--roost-pattern-strength, 5%), transparent);
+        content: '';
+        position: absolute;
+        inset: 0;
+    }
+    [data-roost-pattern='dots'] .roost-back::after {
+        background: radial-gradient(var(--ink) 1.25px, transparent 1.75px) 0 0 / 22px 22px;
+    }
+    [data-roost-pattern='grid'] .roost-back::after {
+        background:
+            linear-gradient(var(--ink) 1px, transparent 1px) 0 0 / 40px 40px,
+            linear-gradient(90deg, var(--ink) 1px, transparent 1px) 0 0 / 40px 40px;
+    }
+    [data-roost-pattern='lines'] .roost-back::after {
+        background: repeating-linear-gradient(-45deg, var(--ink) 0 1px, transparent 1px 14px);
+    }
+    [data-roost-pattern='squares'] .roost-back::after,
+    [data-roost-pattern='waves'] .roost-back::after {
+        background: var(--ink);
+        mask: var(--roost-mask) 0 0 / var(--roost-mask-size);
+    }
+    [data-roost-pattern='squares'] {
+        --roost-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Crect x='14' y='22' width='46' height='46' rx='9'/%3E%3Crect x='92' y='10' width='20' height='20' rx='5'/%3E%3Crect x='150' y='34' width='70' height='70' rx='12'/%3E%3Crect x='36' y='104' width='28' height='28' rx='6'/%3E%3Crect x='96' y='84' width='34' height='34' rx='7'/%3E%3Crect x='18' y='172' width='56' height='56' rx='10'/%3E%3Crect x='112' y='150' width='24' height='24' rx='6'/%3E%3Crect x='168' y='136' width='18' height='18' rx='5'/%3E%3Crect x='160' y='186' width='40' height='40' rx='8'/%3E%3C/svg%3E");
+        --roost-mask-size: 240px 240px;
+    }
+    [data-roost-pattern='waves'] {
+        --roost-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M0 10c20-12 60-12 80 0s60 12 80 0M0 30c20-12 60-12 80 0s60 12 80 0'/%3E%3C/svg%3E");
+        --roost-mask-size: 160px 40px;
+    }
+    .roost-signin-picture {
+        background: var(--roost-signin-picture, none) center / cover no-repeat var(--sidebar);
+    }
+
+    /* The text of alerts */
+    .roost-words > * + * {
+        margin-top: 0.4rem;
+    }
+    .roost-words ul {
+        list-style: disc;
+        padding-inline-start: 1.2rem;
+    }
+    .roost-words a {
+        color: inherit;
+        font-weight: 500;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+    .roost-words code {
+        border-radius: 0.3rem;
+        background: var(--sunken);
+        padding: 0.1rem 0.35rem;
+        font-size: 0.85em;
+    }
+
+    .roost-slide {
+        height: 1.5rem;
+        appearance: none;
+        background: none;
+        cursor: pointer;
+    }
+    .roost-slide::-webkit-slider-runnable-track {
+        height: 0.75rem;
+        border-radius: 3px;
+        background: color-mix(in oklab, var(--foreground) 12%, transparent);
+    }
+    .roost-slide::-moz-range-track {
+        height: 0.75rem;
+        border-radius: 3px;
+        background: color-mix(in oklab, var(--foreground) 12%, transparent);
+    }
+    .roost-slide::-webkit-slider-thumb {
+        appearance: none;
+        width: 1.125rem;
+        height: 1.5rem;
+        margin-top: -0.375rem;
+        border: 3px solid var(--foreground);
+        border-radius: 6px;
+        background: var(--card);
+    }
+    .roost-slide::-moz-range-thumb {
+        box-sizing: border-box;
+        width: 1.125rem;
+        height: 1.5rem;
+        border: 3px solid var(--foreground);
+        border-radius: 6px;
+        background: var(--card);
+    }
+
+    .roost-color {
+        padding: 0;
+        background: none;
+        overflow: hidden;
+    }
+    .roost-color::-webkit-color-swatch-wrapper {
+        padding: 0;
+    }
+    .roost-color::-webkit-color-swatch,
+    .roost-color::-moz-color-swatch {
+        border: 0;
+    }
+}
+
+/* ---------- The panel's own pieces. Pages of other extensions are made of them, so they follow by themselves. ---------- */
+:is(a, button, input, select, textarea, [tabindex], [role='button'], [role='switch'], [role='checkbox']):focus-visible {
+    outline: var(--frame) solid var(--ring);
+    outline-offset: 2px;
+}
+:is([data-ui='button'], [data-ui='new-button'])[data-part='root'],
+label,
+[data-ui] :is(h1, h2, h3),
+[data-ui='card'] [data-part='title'],
+[data-ui='table'][data-part='headerCell'],
+[data-ui='select'][data-part='groupLabel'] {
+    text-transform: none;
+    letter-spacing: normal;
+}
+label {
+    font-weight: 500;
+}
+/* Headlines, those of other extensions too. */
+:is(h1, h2, .roost-signin-title, .roost-stage h2, [data-ui='page-heading'][data-part='title'], [data-ui='card'][data-part='title'], [data-ui='dialog'][data-part='title']) {
+    font-family: var(--head, var(--font-sans));
+    font-style: var(--head-style, normal);
+    font-stretch: var(--roost-head-width, 100%);
+    font-weight: var(--roost-head-weight, 700);
+    letter-spacing: var(--roost-head-letters, normal);
+    text-transform: var(--head-case, none);
+    zoom: var(--roost-head-size, 100%);
+}
+/* Numbers that change stand still, in a font of their own when the owner likes. */
+.tabular-nums {
+    font-family: var(--num, inherit);
+}
+:is([data-ui='page-heading'], [data-ui='card'], [data-ui='chart-card'], [data-ui='dialog'], [data-ui='empty'])[data-part='title'] {
+    font-weight: 700;
+}
+[data-ui='page-heading'][data-part='title'] {
+    font-size: 1.625rem;
+    line-height: 1.2;
+}
+
+[data-ui='button'][data-part='root'] {
+    --face: var(--primary);
+    --ink: var(--primary-foreground);
+    border: 1px solid color-mix(in oklab, var(--ink) 16%, var(--face));
+    border-radius: var(--radius);
+    background: var(--face);
+    box-shadow: 0 var(--edge) 0 color-mix(in oklab, var(--ink) 26%, var(--face));
+    color: var(--ink);
+    font-weight: 500;
+    transition:
+        background-color var(--roost-move) ease-out,
+        translate var(--roost-move) var(--roost-ease),
+        box-shadow var(--roost-move) var(--roost-ease);
+}
+[data-ui='button'][data-part='root'][data-color='green'] {
+    --face: var(--success);
+    --ink: var(--success-foreground);
+}
+[data-ui='button'][data-part='root'][data-color='red'] {
+    --face: var(--destructive);
+    --ink: var(--destructive-foreground);
+}
+[data-ui='button'][data-part='root'][data-color='orange'] {
+    --face: var(--warning);
+    --ink: var(--warning-foreground);
+}
+[data-ui='button'][data-part='root']:is([data-color='grey'], [data-secondary]) {
+    --face: var(--popover);
+    --ink: var(--foreground);
+}
+[data-ui='button'][data-part='root'][data-secondary][data-color='red'] {
+    --ink: var(--destructive);
+}
+[data-ui='button'][data-part='root'][data-secondary][data-color='green'] {
+    --ink: var(--success);
+}
+[data-ui='button'][data-part='root']:hover:not(:disabled) {
+    border-color: color-mix(in oklab, var(--ink) 16%, var(--face));
+    background: color-mix(in oklab, var(--ink) 10%, var(--face));
+    color: var(--ink);
+}
+[data-ui='button'][data-part='root']:active:not(:disabled) {
+    translate: 0 var(--edge);
+    box-shadow: 0 0 0 transparent;
+}
+
+:is([data-ui='card'], [data-ui='chart-card'], [data-ui='table'], [data-ui='stat'][data-variant='tile'], [data-ui='empty'])[data-part='root'] {
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 1.3);
+    background-color: var(--card);
+    box-shadow: 0 var(--edge) 0 var(--border);
+}
+/* A note that nothing is there yet needs no box of its own inside a box. */
+.roost :is([data-ui='card'], .bg-card) [data-ui='empty'][data-part='root'] {
+    border: 0;
+    background: none;
+    box-shadow: none;
+}
+/* Boxes that pages and extensions draw themselves with the panel's classes. */
+.roost main .bg-card[class*='rounded']:not([data-ui]) {
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 1.3);
+    box-shadow: 0 var(--edge) 0 var(--border);
+}
+[data-ui='card'][data-part='header'] {
+    border-radius: calc(var(--radius) * 1.3 - 1px) calc(var(--radius) * 1.3 - 1px) 0 0;
+    border-bottom: 0;
+    background: none;
+    padding: 1rem 1.125rem 0;
+}
+[data-ui='card'][data-part='title'] {
+    font-size: 1rem;
+}
+[data-ui='card'][data-part='body'] {
+    padding: 0.875rem 1.125rem 1.125rem;
+}
+[data-ui='chart-card'][data-part='root'] {
+    overflow: hidden;
+}
+[data-ui='table'][data-part='head'] {
+    background: var(--popover);
+}
+[data-ui='table'][data-part='headerCell'] {
+    font-weight: 500;
+}
+[data-ui='list-row'][data-part='root'] {
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 1.2);
+    background: var(--card);
+    box-shadow: 0 var(--edge) 0 var(--border);
+    margin-bottom: var(--edge);
+}
+a[data-ui='list-row'][data-part='root']:hover,
+[data-ui='list-row'][data-part='root'][data-interactive]:hover {
+    background: var(--popover);
+}
+[data-ui='list-row'][data-part='icon'] {
+    width: auto;
+    padding: 0 0.75rem 0 0.25rem;
+    border-radius: 0;
+    background: none;
+    color: var(--accent);
+}
+:is([data-ui='dialog'], [data-ui='dropdown-menu'])[data-part='root'],
+[data-ui='select'][data-part='popup'] {
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 1.3);
+}
+[data-ui='dialog'][data-part='root'] {
+    border-radius: calc(var(--radius) * 1.8);
+    --tw-ring-shadow: 0 0 transparent;
+}
+[data-ui='dialog'][data-part='backdrop'] {
+    background: color-mix(in oklab, var(--c-menu) 72%, transparent);
+}
+/* The sign that closes stands alone: no key under it. */
+[data-ui='dialog'][data-part='close'] :is(button, [data-ui='button'][data-part='root']) {
+    &,
+    &:hover:not(:disabled),
+    &:active:not(:disabled) {
+        border-color: transparent;
+        background: none;
+        box-shadow: none;
+    }
+    color: var(--muted-foreground);
+    &:hover:not(:disabled) {
+        color: var(--foreground);
+    }
+}
+[data-ui='dialog'][data-part='icon'] {
+    border-radius: 0;
+    background: none;
+    width: auto;
+    margin-inline-end: 0.75rem;
+    color: var(--accent);
+}
+[data-ui='dialog'][data-part='icon'][data-type='danger'] {
+    color: var(--destructive);
+}
+[data-ui='dialog'][data-part='icon'][data-type='warning'] {
+    color: var(--warning);
+}
+[data-ui='dialog'][data-part='icon'][data-type='success'] {
+    color: var(--success);
+}
+[data-ui='dropdown-menu-item'] {
+    border-radius: var(--radius);
+}
+[data-ui='dropdown-menu-item'][data-part='icon'] {
+    border: 0;
+    background: none;
+}
+:is([data-ui='input'], [data-ui='text-area'], [data-ui='select'], [data-ui='number-input'], [data-ui='file-input'])[data-part='root'] {
+    border-width: 2px;
+    border-radius: var(--radius);
+}
+:is([data-ui='input'], [data-ui='text-area'], [data-ui='select'], [data-ui='number-input'])[data-part='root']:is(:focus, :focus-within) {
+    outline: none;
+    border-color: var(--ring);
+    box-shadow: none;
+}
+[data-ui='select'] input:focus-visible {
+    outline: none;
+}
+:is([data-ui='badge'], [data-ui='code'], [data-ui='tooltip'])[data-part='root'] {
+    border-radius: calc(var(--radius) * 0.7);
+}
+[data-ui='alert'] {
+    --tone: var(--accent);
+}
+[data-ui='alert'][data-part='root'] {
+    background: color-mix(in oklab, var(--tone) 12%, var(--card));
+    border-width: 2px;
+    border-radius: var(--radius);
+}
+[data-ui='alert'][data-type='success'] {
+    --tone: var(--success);
+}
+[data-ui='alert'][data-type='warning'] {
+    --tone: var(--warning);
+}
+[data-ui='alert'][data-type='danger'] {
+    --tone: var(--destructive);
+}
+[data-ui='switch'][data-part='control'] {
+    border-width: 2px;
+    border-radius: calc(var(--radius) * 0.8);
+}
+[data-ui='switch'][data-part='thumb'] {
+    border: 0;
+    border-radius: calc(var(--radius) * 0.5);
+    background: var(--muted-foreground);
+    width: 1rem;
+    height: 1rem;
+}
+[data-ui='switch'][data-part='control'][data-checked] [data-part='thumb'] {
+    background: var(--primary-foreground);
+    left: calc(100% - 1.125rem);
+}
+[data-ui='avatar'],
+[data-ui='avatar'] :is(img, svg) {
+    border-radius: calc(var(--radius) * 0.8);
+}
+
+/* Meters in blocks, like the health of a player. */
+[data-ui='progress-bar'][data-part='root']:not([data-variant='page']) {
+    height: 0.5rem;
+    border-radius: 3px;
+    background: color-mix(in oklab, var(--foreground) 15%, transparent);
+}
+[data-ui='progress-bar'][data-part='indicator'] {
+    height: 100%;
+    border-radius: 0;
+}
+:root:not([data-roost-meters]:not([data-roost-meters='blocks'])) [data-ui='progress-bar'][data-part='root']:not([data-variant='page']) {
+    border-radius: 0;
+    background: none;
+    /* Ten blocks: the mask cuts the gaps, the empty ones stay visible. */
+    background-color: color-mix(in oklab, var(--foreground) 15%, transparent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Crect x='1' width='98' height='10' rx='7' ry='2'/%3E%3C/svg%3E") 0 0 / 10% 100%;
+}
+
+[data-ui='progress-bar'][data-part='indicator'][class~='bg-accent'] {
+    background: var(--primary);
+}
+
+/* A cube that turns, instead of a ring. */
+[data-ui='spinner'][data-part='root'] {
+    border-color: var(--accent);
+    border-radius: 28%;
+    animation: roost-turn 1.1s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+}
+
+/* The area under a line in one flat tone. */
+[data-ui='chart-card'] stop {
+    stop-opacity: 0.16;
+}
+
+@keyframes roost-turn {
+    from {
+        rotate: 0deg;
+        scale: 0.8;
+    }
+    50% {
+        scale: 1;
+    }
+    to {
+        rotate: 90deg;
+        scale: 0.8;
+    }
+}
+@keyframes roost-in-fade {
+    from {
+        opacity: 0;
+    }
+}
+@keyframes roost-in-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+}
+@keyframes roost-in-slide {
+    from {
+        opacity: 0;
+        transform: translateX(calc(-28px * var(--roost-way, 1)));
+    }
+}
+@keyframes roost-in-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+}
+@keyframes roost-enter {
+    from {
+        opacity: 0;
+        translate: 0 6px;
+    }
+}
+@keyframes roost-appear {
+    from {
+        opacity: 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    :root:root {
+        --roost-move: 0ms;
+    }
+    [data-roost-motion='lively'] .roost-tile[data-on='true'] {
+        translate: none;
+    }
+    /* The panel's own switches and bars too. Not none: whoever waits for the end still hears of it. */
+    :root *,
+    :root *::before,
+    :root *::after {
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
+}
+
+/* In a floating window the console fills the window. */
+.roost-window-body > .roost-console {
+    height: 100%;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+/* Two short lines fit on a key of the menu. */
+
+.roost-tiles > .roost-item .roost-name:not(.roost-rail *) {
+    display: -webkit-box;
+    flex: none;
+    max-width: 100%;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+}
+/* A menu with room for icons only: names stay for screen readers, the rest goes. */
+.roost-rail .roost-title {
+    display: none;
+}
+/* The logo is the first key of the menu. */
+.roost-rail .roost-home {
+    --key: var(--roost-menu-key, 3rem) !important;
+    overflow: hidden;
+    background: var(--card);
+    box-shadow: 0 var(--edge) 0 var(--border);
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+.roost-rail .roost-home .roost-logo {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* The page takes the focus when it opens, for screen readers. That needs no frame. */
+.roost #main:focus {
+    outline: none;
+}
+
+/* ---------- The studio ---------- */
+.roost-select {
+    height: 2.25rem;
+    padding-block: 0;
+    padding-inline: 0.65rem 2rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--input);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+.roost-studio-nav {
+    scrollbar-width: none;
+}
+.roost-handles > *,
+.roost-others > *,
+.roost-over {
+    position: fixed;
+    z-index: 60;
+    pointer-events: none;
+}
+.roost-chosen,
+.roost-other {
+    border: 2px solid var(--ring);
+    border-radius: 4px;
+}
+.roost-other {
+    border-style: dashed;
+}
+.roost-chosen > b {
+    position: absolute;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid var(--ring);
+    border-radius: 4px;
+    background: var(--background);
+    pointer-events: auto;
+    touch-action: none;
+}
+/* A finger needs more room than the eye. */
+.roost-chosen > b::after {
+    content: '';
+    position: absolute;
+    inset: -0.6rem;
+}
+.roost-chosen > [data-side='e'],
+.roost-chosen > [data-side='w'] {
+    top: calc(50% - 0.375rem);
+    cursor: ew-resize;
+}
+.roost-chosen > [data-side='s'] {
+    bottom: calc(-0.375rem - 1px);
+    left: calc(50% - 0.375rem);
+    cursor: ns-resize;
+}
+.roost-chosen > [data-side='se'],
+.roost-chosen > [data-side='sw'] {
+    bottom: calc(-0.375rem - 1px);
+}
+.roost-chosen > [data-side$='e'] {
+    right: calc(-0.375rem - 1px);
+}
+.roost-chosen > [data-side$='w'] {
+    left: calc(-0.375rem - 1px);
+}
+.roost-chosen > [data-side='se'] {
+    cursor: nwse-resize;
+}
+.roost-chosen > [data-side='sw'] {
+    cursor: nesw-resize;
+}
+.roost-chosen[data-sizes='no'] > b,
+.roost-chosen[data-sizes='ltr'] > [data-side$='w'],
+.roost-chosen[data-sizes='rtl'] > [data-side$='e'] {
+    display: none;
+}
+.roost-size,
+.roost-over > span {
+    position: absolute;
+    border-radius: 6px;
+    background: var(--popover);
+    color: var(--popover-foreground);
+    padding: 0.125rem 0.5rem;
+    font: 500 0.75rem/1.25rem var(--font-sans);
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.3);
+}
+.roost-size {
+    top: calc(100% + 0.6rem);
+    left: 50%;
+    translate: -50%;
+}
+.roost-over {
+    border: 1px solid var(--ring);
+    border-radius: 4px;
+}
+.roost-guide-x {
+    inset-block: 0;
+    width: 1px;
+    background: var(--ring);
+}
+.roost-guide-y {
+    inset-inline: 0;
+    height: 1px;
+    background: var(--ring);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 220ms;
+}
+
+/* The graphs stand below each other where there is no room beside each other. */
+.roost-cell .grid:has(> [data-ui='chart-card']) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+/* Messages of the panel stand over the studio. The panel keeps them in a layer of its own, below everything beside it. */
+body:has(> .roost-studio) > div {
+    isolation: auto !important;
+}
+
+/* The studio stays easy to read, whatever headlines look like. */
+.roost-studio :is(h1, h2) {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-stretch: 100%;
+    font-weight: 700;
+    letter-spacing: normal;
+    text-transform: none;
+    zoom: 100%;
+}
+
+/* A state is a small dot here, also in the panel's messages. */
+[data-sonner-toast][data-type='success'] [data-icon] {
+    display: grid;
+    width: 1rem;
+    height: 1rem;
+    place-items: center;
+}
+[data-sonner-toast][data-type='success'] [data-icon] > svg {
+    display: none;
+}
+[data-sonner-toast][data-type='success'] [data-icon]::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 2px;
+    background: var(--success);
+}
+
+/* The panel draws its messages for a dark page, also on a light one: the second line was white on white. */
+[data-sonner-toast] [data-description] {
+    color: var(--muted-foreground) !important;
+}
+
+/* From right to left "back" points right and "again" points left, both of them, and an open arrow still points down. An extension for languages turns some of these too. */
+[dir='rtl'] :is(.lucide-undo-2, .lucide-redo-2) {
+    scale: -1 1 !important;
+}
+[dir='rtl'] .lucide-chevron-right.rotate-90 {
+    scale: none !important;
+}
+
+/* On a phone the bar with Home, Menu and the rest lies at the bottom of the window. What an extension keeps at that edge, a bar with Save or
+   a small console, stands above it. In a dialog there is no such bar. */
+@media (max-width: 63.99rem) {
+    :root:has(#roost-menu) :is(
+        .arktl-save, .bakplus-chosen, .cmdt-launch, .conff-bar, .motdx-bar, .newsx-edge, .newsx-savebar, .plansx-unsaved, .webdom-save, .rustt-save,
+        .seasn-savebar, .signup-savebar, .subs-save, .supp-save, .trash-chosen, .worldx-savebar, .zmbtl-save, .roost-above
+    ):not([role='dialog'] *) { inset-block-end: calc(4.75rem + env(safe-area-inset-bottom)) !important; }
+    :root:has(#roost-menu) :is(.helpx-save, .splitt-unsaved):not([role='dialog'] *) { inset-block-end: calc(4rem + env(safe-area-inset-bottom)) !important; }
+}

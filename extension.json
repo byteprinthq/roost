@@ -1,0 +1,40 @@
+{
+  "id": "roost",
+  "type": "theme",
+  "name": "Roost",
+  "version": "2.3.3",
+  "author": "Zrzur",
+  "icon": "gamepad-2",
+  "description": "Every server is a world of its own. A game look for the whole panel, with every colour in your hands.",
+  "provider": "Roost\\RoostProvider",
+  "autoload": {
+    "Roost\\": "php/"
+  },
+  "requires": {
+    "panel": "^2.0",
+    "php": "^8.3",
+    "sdk": "^2.0"
+  },
+  "ui": {
+    "entry": "dist/client.js",
+    "screens": [
+      {
+        "id": "designer",
+        "area": "admin",
+        "path": "roost",
+        "nav": {
+          "label": "Loupe",
+          "icon": "scan-search",
+          "order": 900
+        }
+      }
+    ]
+  },
+  "theme": {
+    "stylesheet": "dist/theme.css",
+    "schemes": [
+      "dark",
+      "light"
+    ]
+  }
+}
