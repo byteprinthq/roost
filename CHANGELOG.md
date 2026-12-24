@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.4
+
+- The entry Byteprint in the menu shows the mark of Byteprint instead of an anchor
+
 ## 2.3.3
 
 - The second line of the panel's messages can be read on a light page

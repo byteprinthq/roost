@@ -11,6 +11,11 @@ export function fitting(items: readonly { readonly id: string; readonly label: s
     const taken = new Set(items.flatMap(({ icon }) => (icon && !plain.has(icon) ? [icon] : [])));
     const found: Record<string, string> = {};
     for (const { id, label, icon } of items) {
+        // The page of the tool itself has its own mark.
+        if (id === 'byteprint') {
+            found[id] = 'byteprint';
+            continue;
+        }
         if (icon && !plain.has(icon)) {
             found[id] = icon;
             continue;
