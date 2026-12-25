@@ -1,7 +1,9 @@
 <?php
 
 return [
+    'new_map' => 'Nouvelle carte',
     'ready_made' => 'Prêt à l’emploi',
+    'restarts' => 'Redémarrages',
     'while_you_arrange_all_stand_1cu19b7' => 'Pendant le rangement, tout est dans une seule liste, et ton ordre en reste une, sauf si tu choisis « Toujours en groupes ».',
     'way_back' => 'Chemin de retour',
     'tab_of_the_game' => 'Onglet du jeu',

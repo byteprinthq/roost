@@ -83,7 +83,7 @@ const { tools, isOld } = await import('../src/menu/tools.ts');
 assert.deepEqual([isOld('rusttools', '1.0.1'), isOld('rusttools', '1.0.2'), isOld('rusttools'), isOld('config', '0.1.0')], [true, false, true, false]);
 const row = (tabs) => join(tabs, (one) => tools[one.extensionId]?.parts ?? []);
 const rust = [...core, page('rusttools', 'rusttools', { label: 'Tools for Rust' }), page('config', 'config', { label: 'Config' }), page('players', 'players', { label: 'Players' }), page('market', 'market', { label: 'Market' }), page('game', 'eggs', { label: 'Switch Game' })];
-assert.deepEqual(['terraria', 'palworld'].map((one) => [layout('server', [...core, page(one, one), page('config', 'config')]).tabs[0]?.id, gameOf([one], []).name]), [['terraria', 'Terraria'], ['palworld', 'Palworld']]);
+assert.deepEqual(['terraria', 'palworld', 'factorio'].map((one) => [layout('server', [...core, page(one, one), page('config', 'config')]).tabs[0]?.id, gameOf([one], []).name]), [['terraria', 'Terraria'], ['palworld', 'Palworld'], ['factorio', 'Factorio']]);
 // Tools from before their tabs had an address stand beside the game, not among its tabs: never two rows.
 const older = layout('server', rust, { plans: { rusttools: { at: { entry: true } } } });
 assert.deepEqual([older.tabs.some(({ id }) => id === 'rusttools'), older.top.some(({ id }) => id === 'rusttools'), older.tabs.length > 1], [false, true, true]);
@@ -127,6 +127,7 @@ assert.deepEqual(rows, {
     zomboidtools: 'Overview, Sandbox rules, Settings, Players, Who was here, World reset, Mods, Market, Messages and restarts, Switch Game',
     terraria: 'Overview, Settings, Settings files, Players, Who was here, Worlds, Wipes and copies, Mods, Market, Version, Events and restarts, Switch Game',
     palworld: 'Overview, Settings, Settings files, Players, Worlds, Wipes and copies, Mods, Market, Version, Events and restarts, Switch Game',
+    factorio: 'Overview, Settings, Settings files, Players, New map, Saves, Wipes and copies, Mods, Market, Version, Restarts, Switch Game',
 });
 
 // The search.

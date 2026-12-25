@@ -471,7 +471,7 @@ export const designs: readonly Design[] = [
         group: 'calm',
         scene: 'signal',
         fits: ['signal'],
-        words: 'discord bot node python javascript java script telegram automation ai',
+        words: 'bot node python javascript java script telegram automation ai',
         recipe: { base: 225, tint: 3, main: 205, frame: 330, power: 110, deep: 1 },
         settings: {
             menu: 'stack', menuKey: 2.5, menuIcon: 1.25, menuGap: 0, menuFace: 'plain', mark: 'frame', servers: 'list', listColumns: 4, rowPicture: false, showAddress: false, showDisk: false, stage: false, depth: 'flat', corners: 0.75, headline: 'oxanium', headSize: 90, numberFont: 'oxanium', meters: 'ring', density: 'compact', width: 'full', head: 'slim', files: 'list', pattern: 'dots', patternStrength: 8, worldElse: 'signal',

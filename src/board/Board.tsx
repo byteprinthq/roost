@@ -19,17 +19,19 @@ export function Fit({ children }: { children: ReactNode }) {
         const cell = element?.closest<HTMLElement>('.roost-cell');
         if (!element || !cell) return;
         const measure = () => {
+            // The panel keeps the page of the console on every page of a server, only hidden: what was measured last stays.
+            if (!element.offsetWidth) return;
             const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
             const height = element.offsetHeight;
             // Nothing in it takes no room, for example a large picture on a phone.
             cell.toggleAttribute('data-empty', height === 0);
             cell.style.setProperty('--h', String(Math.ceil(height / rem + 1)));
         };
-        measure();
+        // The browser tells the first height too, still before it paints. Asked for here, it had to work out the whole page in between.
         const watch = new ResizeObserver(measure);
         watch.observe(element);
         return () => watch.disconnect();
-    });
+    }, []);
     // flow-root: the space around what is in it counts too.
     return <div ref={inner} className='flow-root'>{children}</div>;
 }

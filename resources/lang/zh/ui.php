@@ -1,7 +1,9 @@
 <?php
 
 return [
+    'new_map' => '新地图',
     'ready_made' => '现成的',
+    'restarts' => '重启',
     'while_you_arrange_all_stand_1cu19b7' => '排列时所有条目在一个列表中，你的顺序也保持为一个列表，除非选择“始终分组”。',
     'way_back' => '返回路径',
     'tab_of_the_game' => '游戏标签页',

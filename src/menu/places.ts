@@ -61,7 +61,7 @@ const core: Record<'server' | 'admin', Record<string, Said>> = {
 /** Pages of extensions by the id of the extension. The game's own tools come first: they are its overview. */
 const known: Record<'server' | 'admin', Record<string, Said>> = {
     server: {
-        arktools: tab('overview', w('Overview')), cfxtools: tab('overview', w('Overview')), rusttools: tab('overview', w('Overview')), satisfactorytools: tab('overview', w('Overview')), zomboidtools: tab('overview', w('Overview')), terraria: tab('overview', w('Overview')), palworld: tab('overview', w('Overview')),
+        arktools: tab('overview', w('Overview')), cfxtools: tab('overview', w('Overview')), rusttools: tab('overview', w('Overview')), satisfactorytools: tab('overview', w('Overview')), zomboidtools: tab('overview', w('Overview')), terraria: tab('overview', w('Overview')), palworld: tab('overview', w('Overview')), factorio: tab('overview', w('Overview')),
         config: tab('settings', w('Settings')), players: tab('players'), worlds: tab('worlds'), saves: tab('worlds'), market: tab('mods'), versions: tab('version', w('Version')), motd: tab('list'), network: tab('network', w('Network')), eggs: tab('more'),
         apps: inside('server'), logs: inside('server'), scanner: inside('server'), splitter: inside('server'), insights: inside('server'),
         files: inside('files'), 'backups-plus': inside('files'), 'databases-plus': inside('files'), importer: inside('files'), trash: inside('files'),
@@ -129,7 +129,7 @@ const games: readonly (Game & { readonly words: string; readonly tool?: string }
     { name: 'Palworld', icon: 'paw-print', words: 'palworld palserver', tool: 'palworld' },
     { name: 'Valheim', icon: 'axe', words: 'valheim' },
     { name: 'Terraria', icon: 'tree-pine', words: 'terraria tshock tmodloader', tool: 'terraria' },
-    { name: 'Factorio', icon: 'cog', words: 'factorio' },
+    { name: 'Factorio', icon: 'cog', words: 'factorio', tool: 'factorio' },
     { name: 'Counter-Strike', icon: 'crosshair', words: 'csgo cs2 counterstrike counter' },
     { name: 'Garry’s Mod', icon: 'wrench', words: 'garrysmod gmod garrys garry' },
     { name: 'DayZ', icon: 'tent-tree', words: 'dayz' },

@@ -1,7 +1,9 @@
 <?php
 
 return [
+    'new_map' => 'Mapa nuevo',
     'ready_made' => 'Ya hecho',
+    'restarts' => 'Reinicios',
     'while_you_arrange_all_stand_1cu19b7' => 'Mientras ordenas, todo está en una sola lista, y tu orden sigue siéndolo, salvo que elijas «Siempre en grupos».',
     'way_back' => 'Camino de vuelta',
     'tab_of_the_game' => 'Pestaña del juego',

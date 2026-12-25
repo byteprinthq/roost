@@ -37,7 +37,10 @@ class RoostProvider extends ExtensionProvider
             ExtensionSettingDefinition::make('files', 'files', Files::EMPTY, ['array'])->frontend()->public()->frontendType('object'),
         ]));
         $this->loadExtensionTranslations();
-        $this->registerApiRoutes();
+        // Only for our own addresses: routes nobody asks for make every page of the panel slower.
+        if (OwnRoutes::needed($this->id())) {
+            $this->registerApiRoutes();
+        }
 
         // The studio shows the panel inside itself. Only a page of this very panel may do that, and only for an administrator who asks.
         Event::listen(RequestHandled::class, static function (RequestHandled $event): void {

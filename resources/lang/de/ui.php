@@ -1,7 +1,9 @@
 <?php
 
 return [
+    'new_map' => 'Neue Karte',
     'ready_made' => 'Fertig',
+    'restarts' => 'Neustarts',
     'while_you_arrange_all_stand_1cu19b7' => 'Beim Ordnen stehen alle in einer Liste, und deine Ordnung bleibt eine, außer du wählst „Immer in Gruppen“.',
     'way_back' => 'Weg zurück',
     'tab_of_the_game' => 'Reiter des Spiels',

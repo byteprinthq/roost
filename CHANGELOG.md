@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.4.2
+
+- Factorio 1.0.0 is a game with tools of its own: its tabs stand in the row of the game, in every language
+- Every page of the panel starts faster: the addresses of Roost are only read when somebody asks for them
+- The search of the designs no longer knows the name of another chat service
+- Pages of a server stand sooner: the blocks of its overview are no longer measured while another page is open
+- In every language but English the panel is no longer started for the words of Roost: they are a file the browser keeps
+
 ## 2.4.0
 
 - On a server, everything for its game stands behind one entry with the name of the game, as tabs. The addresses stay. The tabs of the game's own tools stand in the same row; tools from before that are an entry of their own until you update them

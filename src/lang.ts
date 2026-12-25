@@ -1,6 +1,7 @@
 import { lazyView as lazy } from '@pterodactyl/sdk/theme';
 import { keyOf } from './key';
 import { shared } from './shell/shared';
+import files from 'virtual:words';
 
 /**
  * The words of Roost. In the code stands the English text; the other languages are in resources/lang, written by
@@ -37,13 +38,17 @@ export const tongue = `${page}-u-nu-latn`;
 /** Turns true when the words came after the page: whatever shows words around every page draws itself again. */
 export const late = shared(false);
 let shown = false;
-/** One language at a time: the panel itself asks for two in one request, which its own route refuses. */
-const asked = () =>
-    // Without the panel's own code, because the sign-in page shows before that is loaded.
+/** The words of resources/lang lie beside this file, made by scripts/lang.mjs: the panel is not started for them, and the browser keeps them. */
+const brought = () => (files[short] ? files[short]().then((all) => all as Record<string, string>) : added());
+/** A language somebody added to the panel: only the panel knows it. Without the panel's own code, because the sign-in page shows before that is loaded. */
+const added = () =>
     fetch(`/locales/locale.json?locale=${short}&namespace=ext-roost::ui${revision ? `&revision=${revision}` : ''}`, { headers: { Accept: 'application/json' } })
         .then((answer) => answer.json())
-        .then((data: Record<string, Record<string, Record<string, string>>>) => {
-            words = data[short]?.['ext-roost::ui'] ?? {};
+        .then((data: Record<string, Record<string, Record<string, string>>>) => data[short]?.['ext-roost::ui'] ?? {});
+const asked = () =>
+    brought()
+        .then((all) => {
+            words = all;
             if (shown) late.set(true);
         })
         // English is better than no page.
