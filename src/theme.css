@@ -388,11 +388,302 @@ img.roost-world:is([data-mood='dawn'], [data-mood='dusk']) {
         scale: none;
     }
 
+    /* ---------- The menu in groups ---------- */
+    @keyframes roost-unfold {
+        from {
+            opacity: 0;
+            translate: 0 -0.3rem;
+        }
+    }
+    .roost-fold {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: calc(var(--spacing) * 3);
+        width: 100%;
+        min-height: calc(var(--spacing) * 9.5);
+        padding-inline: calc(var(--spacing) * 3);
+        border-radius: var(--radius);
+        color: var(--muted-foreground);
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 1.25rem;
+        text-align: start;
+        cursor: pointer;
+        transition:
+            background-color var(--roost-move) ease-out,
+            color var(--roost-move) ease-out,
+            scale var(--roost-move) var(--roost-ease);
+    }
+    .roost-fold > svg {
+        flex-shrink: 0;
+        width: var(--roost-menu-icon, 1.35rem);
+        height: var(--roost-menu-icon, 1.35rem);
+    }
+    .roost-fold:hover {
+        background: var(--sidebar-accent);
+        color: var(--foreground);
+    }
+    .roost-fold:active {
+        scale: 0.97;
+    }
+    .roost-fold:is([data-here], [aria-expanded='true']) {
+        color: var(--foreground);
+    }
+    .roost-fold > .roost-turn {
+        width: 1rem;
+        height: 1rem;
+        transition: rotate var(--roost-move) var(--roost-ease);
+    }
+    .roost-fold[aria-expanded='true'] > .roost-turn {
+        rotate: 180deg;
+    }
+    /* Something inside asks to be seen: an entry with a number or a mark behind its name. */
+    .roost-news {
+        flex: none;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+    .roost-group:not(:has(> .roost-folded[hidden] .roost-name ~ *)) > .roost-fold > .roost-news,
+    .roost-folds[data-across] .roost-news {
+        display: none;
+    }
+    .roost-folds > .roost-title {
+        margin-bottom: 0.375rem;
+    }
+    .roost-group {
+        min-width: 0;
+    }
+    .roost-folded[hidden] {
+        display: none;
+    }
+    .roost-folded:not([hidden]) {
+        animation: roost-unfold var(--roost-move) ease-out;
+    }
+    .roost-folds:not([data-across]) .roost-folded:not(.roost-tiles) {
+        margin-inline-start: 1.35rem;
+        padding-inline-start: 0.35rem;
+        border-inline-start: 1px solid var(--border);
+    }
+    /* A little closer together when they would not fit on a low screen. */
+    .roost-folds:not([data-across]) :is(.roost-item, .roost-fold) {
+        min-height: clamp(2.125rem, (100dvh - 16rem) / var(--n, 1) - var(--roost-menu-gap, 0.4rem), 2.375rem);
+    }
+    .roost-folds:not([data-across]) .roost-folded:not(.roost-tiles) {
+        gap: 0.125rem;
+    }
+    .roost-last {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.25rem;
+        padding-block: 0.25rem;
+    }
+    .roost-last > .roost-item {
+        justify-content: center;
+        padding-inline: 0;
+        border: 1px solid var(--border);
+    }
+    .roost-tiles > .roost-group > .roost-fold {
+        background: none;
+        border-bottom: 1px solid var(--border);
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+        min-height: 2.75rem;
+    }
+    .roost-tiles > .roost-group > .roost-folded {
+        padding-block: calc(var(--edge) + 0.4rem);
+    }
+    /* The open page has its colour in the menu already. Here it only shows which one it is. */
+    .roost-last.roost-last > .roost-item.roost-item:is([data-status='active'], [data-inside]) {
+        border-color: var(--accent);
+        outline: none;
+        background: none !important;
+        color: var(--accent) !important;
+    }
+    .roost-tiles > .roost-last > .roost-item {
+        min-height: 2.75rem;
+        background: none;
+    }
+    /* Two entries below the other in a narrow column: the group stands over its name like they do. */
+    .roost-one > .roost-group > .roost-fold {
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.15rem;
+        padding: 0.35rem 0.25rem;
+        font-size: 0.75rem;
+        line-height: 1.05;
+        text-align: center;
+    }
+    .roost-one > .roost-group > .roost-fold > .roost-turn {
+        display: none;
+    }
+    .roost-one > .roost-last {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* The pages of a game, above each of them. */
+    .roost-tabs {
+        display: flex;
+        gap: 1.25rem;
+        margin-top: 0.75rem;
+        border-bottom: 1px solid var(--border);
+        overflow-x: auto;
+        scrollbar-width: none;
+        overscroll-behavior-x: contain;
+    }
+    /* The tools of a game have a row of their own for panels without Roost. Here its tabs stand in ours. */
+    .roost-row[data-joined] ~ * [data-game-parts] {
+        display: none !important;
+    }
+    .roost-tab {
+        position: relative;
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: 0.4rem;
+        min-height: 2.75rem;
+        color: var(--muted-foreground);
+        font-size: 0.9375rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: color var(--roost-move) ease-out;
+    }
+    .roost-tab::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--primary);
+        opacity: 0;
+        transform: scaleX(0.5);
+        transition:
+            opacity var(--roost-move) ease-out,
+            transform var(--roost-move) ease-out;
+    }
+    .roost-tab:is(:hover, [data-status='active']) {
+        color: var(--foreground);
+    }
+    .roost-tab:active {
+        color: var(--accent);
+    }
+    .roost-tab[data-status='active']::after {
+        opacity: 1;
+        transform: none;
+    }
+    .roost-tab:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: -2px;
+        border-radius: calc(var(--radius) / 2);
+    }
+
+    .roost-back-to {
+        display: inline-flex;
+        max-width: 100%;
+        min-height: 2.5rem;
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: var(--radius);
+        color: var(--muted-foreground);
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: color var(--roost-move) ease-out;
+    }
+    .roost-back-to > svg {
+        transition: translate var(--roost-move) var(--roost-ease);
+    }
+    .roost-back-to:hover {
+        color: var(--foreground);
+    }
+    .roost-back-to:hover > svg {
+        translate: -3px 0;
+    }
+    [dir='rtl'] .roost-back-to:hover > svg {
+        translate: 3px 0;
+    }
+
+    /* ---------- Search ---------- */
+    .roost-ask {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 2.75rem;
+        padding-inline: 0.875rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--background);
+        color: var(--muted-foreground);
+        transition: border-color var(--roost-move) ease-out;
+    }
+    .roost-ask:focus-within {
+        border-color: var(--ring);
+    }
+    .roost-ask > input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        padding: 0;
+        outline: none;
+        box-shadow: none;
+        background: none;
+        color: var(--foreground);
+        font-size: 1rem;
+        font-weight: 400;
+    }
+    /* Always as high: the list never makes the window jump while somebody types. */
+    .roost-find {
+        position: relative;
+    }
+    .roost-found {
+        height: min(24rem, 55dvh);
+        margin-top: 0.75rem;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border) transparent;
+    }
+    .roost-found p {
+        padding: 0.6rem 0.75rem 0.25rem;
+        color: var(--muted-foreground);
+        font-size: 0.75rem;
+    }
+    .roost-found a {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 2.5rem;
+        padding-inline: 0.75rem;
+        border: 1px solid transparent;
+        border-radius: var(--radius);
+        color: var(--foreground);
+        font-size: 0.9375rem;
+        text-decoration: none;
+        transition: background-color var(--roost-move) ease-out;
+    }
+    .roost-found a > svg {
+        color: var(--muted-foreground);
+    }
+    .roost-found a[aria-selected='true'] {
+        border-color: var(--ring);
+        background: var(--card);
+    }
+    .roost-none {
+        position: absolute;
+        inset-inline: 0;
+        top: 6rem;
+        color: var(--muted-foreground);
+        text-align: center;
+        pointer-events: none;
+    }
+
     /* A menu with icons only shows the name beside the entry under the mouse. */
     @media (min-width: 64rem) {
-        .roost-rail .roost-item.roost-item {
+        .roost-rail :is(.roost-item.roost-item, .roost-fold.roost-fold) {
             /* Square keys, as large as the owner likes. A little smaller when all of them would not fit on the screen, then they scroll. */
-            --key: clamp(2.25rem, (100dvh - 12.75rem) / var(--n, 1) - var(--roost-menu-gap, 0.4rem) - var(--edge), var(--roost-menu-key, 3rem));
+            --key: clamp(2.125rem, (100dvh - 13.5rem) / var(--n, 1) - var(--roost-menu-gap, 0.4rem) - var(--edge), var(--roost-menu-key, 3rem));
             width: var(--key);
             min-height: var(--key);
             height: var(--key);
@@ -416,7 +707,7 @@ img.roost-world:is([data-mood='dawn'], [data-mood='dusk']) {
         .roost-rail .roost-scroll {
             scrollbar-width: none;
         }
-        .roost-rail .roost-item .roost-name {
+        .roost-rail :is(.roost-item, .roost-fold) .roost-name {
             /* Fixed without a place of its own: beside its icon, and never cut off by the scrolling menu. */
             position: fixed;
             translate: calc((50% + var(--roost-rail) / 2 + 0.4rem) * var(--roost-way, 1));
@@ -435,12 +726,38 @@ img.roost-world:is([data-mood='dawn'], [data-mood='dusk']) {
             opacity: 0;
             transition: opacity var(--roost-move) ease-out;
         }
-        [data-roost-side='right'] .roost-rail .roost-item .roost-name {
+        [data-roost-side='right'] .roost-rail :is(.roost-item, .roost-fold) .roost-name {
             translate: calc((-50% - var(--roost-rail) / 2 - 0.4rem) * var(--roost-way, 1));
         }
-        .roost-rail .roost-item:hover .roost-name,
-        .roost-rail .roost-item:focus-visible .roost-name {
+        .roost-rail :is(.roost-item, .roost-fold):is(:hover, :focus-visible) .roost-name {
             opacity: 1;
+        }
+        .roost-rail .roost-fold.roost-fold.roost-fold {
+            flex-direction: row;
+            border: 0;
+            border-radius: var(--radius);
+            background: none;
+        }
+        .roost-rail .roost-fold.roost-fold.roost-fold > :is(.roost-turn, .roost-news) {
+            display: none;
+        }
+        .roost-rail .roost-group:has(> .roost-folded[hidden] .roost-name ~ *) > .roost-fold > .roost-news.roost-news {
+            position: absolute;
+            display: block;
+            inset-block-start: 0.2rem;
+            inset-inline-end: 0.2rem;
+        }
+        .roost-rail .roost-fold.roost-fold.roost-fold[aria-expanded='true'] {
+            background: var(--sidebar-accent);
+        }
+        .roost-rail .roost-last {
+            grid-template-columns: minmax(0, 1fr);
+            gap: calc(var(--roost-menu-gap, 0.4rem) + var(--edge));
+            padding-block: 0;
+        }
+        /* Room for three in the narrow menu. */
+        .roost-rail .roost-last > :nth-child(n + 4) {
+            display: none;
         }
         [data-roost-side='right'] .roost-frame {
             flex-direction: row-reverse;
@@ -1514,4 +1831,12 @@ body:has(> .roost-studio) > div {
         .seasn-savebar, .signup-savebar, .subs-save, .supp-save, .trash-chosen, .worldx-savebar, .zmbtl-save, .roost-above
     ):not([role='dialog'] *) { inset-block-end: calc(4.75rem + env(safe-area-inset-bottom)) !important; }
     :root:has(#roost-menu) :is(.helpx-save, .splitt-unsaved):not([role='dialog'] *) { inset-block-end: calc(4rem + env(safe-area-inset-bottom)) !important; }
+}
+
+/* On links that are not Roost's, the panel fades with a picture of the whole page, and what is in the picture cannot be pressed. So nothing is. */
+::view-transition {
+    pointer-events: none;
+}
+:root[data-theme='roost'] {
+    view-transition-name: none;
 }

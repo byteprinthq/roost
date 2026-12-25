@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import type { PanelDestination } from '@pterodactyl/sdk';
 import type { AppLayoutModel, NavItem } from '@pterodactyl/sdk/theme';
-import { areaItems } from './AreaMenu';
+import { areaItems } from '../menu/entries';
+import { NONE, inList, plansOf } from '../menu/plans';
 
 export interface Way {
     readonly letter: string;
@@ -21,14 +22,14 @@ export function ways({ links, area }: Pick<AppLayoutModel, 'links' | 'area'>): W
         return { letter: HOME[id], label, destination };
     });
     if (area.kind === 'dashboard') return list;
-    const items = areaItems(area);
+    const items = inList(areaItems(area), area.kind === 'server' ? plansOf(area.server) : NONE);
     const known = (item: NavItem) => (area.kind === 'server' ? KNOWN[item.id] : undefined);
     items.forEach((item) => known(item) && taken.add(known(item)!));
     for (const item of items) {
         const letter = known(item) ?? [...item.label.toLowerCase(), ...'abcdefghijklmnopqrstuvwxyz'].find((one) => /[a-z]/.test(one) && !taken.has(one));
         if (!letter) break;
         taken.add(letter);
-        list.push({ letter, label: item.label, destination: item.destination });
+        list.push({ letter, label: item.name ?? item.label, destination: item.destination });
     }
     return list;
 }

@@ -1,4 +1,5 @@
 import { defineTheme } from '@pterodactyl/sdk/theme';
+import { watchLinks } from './ahead';
 import { LISTS, getContent, setContent, watchContent } from './content';
 import { ready } from './lang';
 import { files, lines, readFiles } from './drawn';
@@ -15,6 +16,7 @@ export default defineTheme({
         setContent(config.content, config.guest);
         screens.register('designer', () => ready.then(() => import('./designer/Page')));
         markPage(location.pathname);
+        watchLinks();
         // The studio itself stays as it is, whatever somebody does to the parts of the panel in it.
         const show = () => {
             const still = designer.get() && !preview;

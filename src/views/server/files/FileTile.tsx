@@ -1,3 +1,4 @@
+import { soon } from '../../../ahead';
 import { memo } from 'react';
 import { File, FileArchive, FileCode, FileImage, FileSymlink, FileText, Folder, MoreHorizontal, type LucideIcon } from 'lucide-react';
 import { Checkbox, ContextDropdownMenu, DropdownMenu, PanelLink, bytesToString, cn } from '@pterodactyl/sdk';
@@ -34,7 +35,7 @@ export const FileTile = memo(({ entry, selected }: { entry: FileManagerEntry; se
                 <Checkbox name='selectedFiles' value={entry.name} aria-label={t('Select {{name}}', { name: entry.name })} checked={selected} onChange={(checked) => toggle(entry.name, checked)} />
             </div>
             {entry.destination ? (
-                <PanelLink aria-label={entry.name} destination={entry.destination} className={shape}>
+                <PanelLink {...soon} aria-label={entry.name} destination={entry.destination} className={shape}>
                     {body}
                 </PanelLink>
             ) : (

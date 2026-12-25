@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.4.0
+
+- On a server, everything for its game stands behind one entry with the name of the game, as tabs. The addresses stay. The tabs of the game's own tools stand in the same row; tools from before that are an entry of their own until you update them
+- The rest of the menu, also in the admin area, lies in a few groups that fold. The menu of a server with all extensions fits a laptop without scrolling
+- Favourites with a right press, a long press or Shift F10, and the pages used last, on top of the menu
+- One search for pages, tabs, servers and the admin area, in your language and in English, also with small mistakes. Ctrl K or Ctrl /
+- "Back to" above every page below another, also with Escape
+- What every page needs comes in one file instead of thirty small ones
+- The code of a page is loaded while the pointer is still on its link
+- A press right after a page opened is no longer lost, and nothing stands still while a page opens: Roost's links fade in the page itself
+- The menu no longer jumps back to the open page when a group is opened with the keyboard
+- What the owner says in the extension Plans about name, icon, order and place is followed, also where the menu is one list
+- An order made by hand in Loupe stays one list, and Menu has a switch for groups or one list
+- What a server does right now is always said in your language, and words that come late on a slow line still come
+- How other extensions say where their pages stand: docs/menu.md
+- A new icon, drawn like those of the other extensions
+
 ## 2.3.5
 
 - The mark of Byteprint in the menu has the colour and the line of the icons beside it

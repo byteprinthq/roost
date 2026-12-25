@@ -5,6 +5,8 @@ import { goodPage, readRules, type Rule } from './rules';
 import { readWords, type Said } from './said';
 import { scenes, type Scene } from './world/draw';
 
+export { arranged } from './arranged';
+
 export interface Alert {
     readonly id: string;
     readonly kind: 'info' | 'success' | 'warning' | 'danger';
@@ -102,13 +104,6 @@ export const readFolders = (value: unknown): Folder[] =>
         .slice(0, 30)
         .map((f) => ({ id: f.id, name: f.name, icon: f.icon ?? null, match: f.match }) as Folder)
         .filter((f, at, list) => list.findIndex((other) => other.id === f.id) === at);
-
-/** Items as the owner ordered them. New ones, such as those of a new extension, come last. */
-export function arranged<T extends { readonly id: string }>(items: readonly T[], order: readonly string[] | undefined): T[] {
-    if (!order?.length) return [...items];
-    const place = (item: T) => (order.includes(item.id) ? order.indexOf(item.id) : order.length);
-    return [...items].sort((a, b) => place(a) - place(b));
-}
 
 function read(value: unknown): Content {
     const { alerts, links, icons, worlds, boards, order, hidden, rules, words, folders } = (value ?? {}) as Partial<Content>;

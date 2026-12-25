@@ -1,3 +1,4 @@
+import { soon } from '../ahead';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { DoorOpen } from 'lucide-react';
 import { Button, CopyOnClick, PanelLink, Spinner, Switch, cn } from '@pterodactyl/sdk';
@@ -82,7 +83,7 @@ function Stage({ item, tall }: { item: ServerListItem; /** As high as its block,
                 )}
                 <div className='flex shrink-0 gap-2.5'>
                     <Power item={item} large />
-                    <PanelLink destination={{ to: '/server/$id', params: { id: item.identifier } }} className='roost-key' data-shape='square' data-tone='main'>
+                    <PanelLink {...soon} destination={{ to: '/server/$id', params: { id: item.identifier } }} className='roost-key' data-shape='square' data-tone='main'>
                         <DoorOpen className='size-5' aria-hidden />{' '}{t('Enter')}
                     </PanelLink>
                 </div>
@@ -185,7 +186,7 @@ export default function ServerGrid(props: ViewProps<'dashboard.serverList'>) {
                     onFocus={() => pick(item.uuid, 0)}
                 >
                     <Slot name='dashboard.serverRow.before' data={item.server} />
-                    <PanelLink destination={{ to: '/server/$id', params: { id: item.identifier } }} aria-label={item.name} className={cn('min-w-0 flex-1 text-foreground no-underline', rows && 'p-3')}>
+                    <PanelLink {...soon} destination={{ to: '/server/$id', params: { id: item.identifier } }} aria-label={item.name} className={cn('min-w-0 flex-1 text-foreground no-underline', rows && 'p-3')}>
                         <View name='dashboard.serverCard' server={item.server} />
                     </PanelLink>
                     <Slot name='dashboard.serverRow.metrics.after' data={item.server} />

@@ -5,15 +5,18 @@ import { DropdownMenu, DropdownMenuItem, usePanelLocation } from '@pterodactyl/s
 import { Main, Slot, View, type ViewProps } from '@pterodactyl/sdk/theme';
 import { PageBoard } from '../board/Board';
 import { useLook } from '../look';
+import Tabs from '../menu/Tabs';
+import Back from '../shell/Back';
 import State from '../shell/StateSign';
 import Windows, { kinds, kindsFor } from '../shell/Windows';
 import { isPopup, openWindow, serverHere, serverPlaces } from '../shell/state';
 import { useWide } from '../shell/useMedia';
 import { ServerWorld } from '../world/World';
-import { t } from '../lang';
+import { late, t } from '../lang';
 
 /** Above every page of a server: its world, its name and the power keys. Large where you land, low on the other pages. */
 export default function ServerFrame({ model, children }: ViewProps<'layout.server'>) {
+    late.use();
     const look = useLook();
     const windows = useWide() && look.windows && model.conflict === null && !isPopup();
     const { pathname } = usePanelLocation();
@@ -79,6 +82,8 @@ export default function ServerFrame({ model, children }: ViewProps<'layout.serve
                     </div>
                 )}
             </header>
+            {!isPopup() && <Tabs model={model} />}
+            {!isPopup() && <Back area={{ ...model, kind: 'server' }} />}
             <PageBoard>{children}</PageBoard>
             {windows && <Windows server={model} />}
             {before && createPortal(<Slot name='server.navigation.before' data={model.server} />, before)}

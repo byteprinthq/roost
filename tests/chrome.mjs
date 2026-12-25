@@ -1,4 +1,5 @@
 // One headless Chrome over its own protocol, without libraries. CHROME says where it is; the profile goes into TEMP_DIR.
+// DEVTOOLS (http://127.0.0.1:9300) uses a browser that runs already, also on another machine: a window of its own there, with its own cookies.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -6,20 +7,51 @@ import { tmpdir } from 'node:os';
 
 export const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-export async function browser() {
+const connect = async (url) => {
+    const ws = new WebSocket(url);
+    await new Promise((done, fail) => ((ws.onopen = done), (ws.onerror = () => fail(new Error(`No browser at ${url}`)))));
+    return ws;
+};
+/** A window in a browser that runs already. */
+async function borrowed(base) {
+    const version = await (await fetch(`${base}/json/version`)).json();
+    const ws = await connect(version.webSocketDebuggerUrl.replace(/^ws:\/\/[^/]+/, base.replace('http', 'ws')));
+    let count = 0;
+    const ask = (method, params = {}) => new Promise((done, fail) => {
+        const id = ++count;
+        ws.addEventListener('message', function hear({ data }) {
+            const message = JSON.parse(data);
+            if (message.id !== id) return;
+            ws.removeEventListener('message', hear);
+            if (message.error) fail(new Error(message.error.message)); else done(message.result);
+        });
+        ws.send(JSON.stringify({ id, method, params }));
+    });
+    const { browserContextId } = await ask('Target.createBrowserContext');
+    const { targetId } = await ask('Target.createTarget', { url: 'about:blank', browserContextId });
+    return { url: `${base.replace('http', 'ws')}/devtools/page/${targetId}`, end: () => ask('Target.disposeBrowserContext', { browserContextId }) };
+}
+async function started() {
     const profile = mkdtempSync(join(process.env.TEMP_DIR ?? tmpdir(), 'chrome-'));
     const chrome = spawn(process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--lang=en', '--hide-scrollbars', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
     const file = join(profile, 'DevToolsActivePort');
     for (let i = 0; !existsSync(file) && i < 120; i++) await wait(250);
     await wait(300);
     const tab = await (await fetch(`http://127.0.0.1:${readFileSync(file, 'utf8').split('\n')[0]}/json/new?about:blank`, { method: 'PUT' })).json();
-    const ws = new WebSocket(tab.webSocketDebuggerUrl);
-    await new Promise((done) => (ws.onopen = done));
+    return { url: tab.webSocketDebuggerUrl, chrome };
+}
+
+export async function browser() {
+    const place = process.env.DEVTOOLS ? await borrowed(process.env.DEVTOOLS) : await started();
+    const ws = await connect(place.url);
     let count = 0;
-    const open = new Map(), errors = [];
+    const open = new Map(), errors = [], heard = new Map();
+    /** Hears what the browser says about its page, such as "Network.responseReceived". */
+    const on = (method, listener) => heard.set(method, listener);
     ws.onmessage = (event) => {
         const message = JSON.parse(event.data);
         if (message.id) return open.get(message.id)?.(message), open.delete(message.id);
+        heard.get(message.method)?.(message.params);
         if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.exception?.description?.slice(0, 160) ?? message.params.exceptionDetails.text);
     };
     // Headless Chrome now and then never answers, above all for a picture: nothing here waits for ever.
@@ -32,6 +64,19 @@ export async function browser() {
     await send('Page.enable');
     await send('Runtime.enable');
     await send('Network.enable');
+    // DIST: a folder with a build that stands in for the installed theme, so a change can be seen without installing it.
+    const { DIST } = process.env;
+    if (DIST) {
+        await send('Fetch.enable', { patterns: [{ urlPattern: '*/assets/extensions/roost/*' }] });
+        on('Fetch.requestPaused', ({ requestId, request }) => {
+            const file = join(DIST, new URL(request.url).pathname.split('/').pop());
+            const type = { js: 'text/javascript', css: 'text/css', woff2: 'font/woff2' }[file.split('.').pop()] ?? 'application/octet-stream';
+            const answer = existsSync(file)
+                ? send('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: type }, { name: 'Cache-Control', value: 'max-age=3600' }], body: readFileSync(file).toString('base64') })
+                : send('Fetch.continueRequest', { requestId });
+            answer.catch(() => {});
+        });
+    }
     const run = async (expression) => {
         const { result, exceptionDetails } = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
         if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
@@ -76,11 +121,15 @@ export async function browser() {
         const status = await run(`fetch('/sanctum/csrf-cookie').then(() => fetch('/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-XSRF-TOKEN': decodeURIComponent((document.cookie.match(/XSRF-TOKEN=([^;]+)/) ?? [])[1] ?? '') }, body: ${JSON.stringify(JSON.stringify({ user, password: process.env.PANEL_PASSWORD }))} })).then((r) => r.status)`);
         if (status !== 200) throw new Error(`Sign in as ${user}: ${status}`);
     };
-    const close = async (code) => {
-        try { await send('Browser.close'); } catch {}
+    /** Ends this window. A borrowed browser goes on for the others in it. */
+    const leave = async () => {
+        await (place.end ? place.end() : send('Browser.close')).catch(() => {});
         ws.close();
-        chrome.kill();
+        place.chrome?.kill();
+    };
+    const close = async (code) => {
+        await leave();
         process.exit(code);
     };
-    return { send, run, go, shot, settle, signIn, close, errors };
+    return { send, run, on, go, shot, settle, signIn, leave, close, errors };
 }

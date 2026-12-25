@@ -8,7 +8,7 @@ import { PREVIEW, getSaved, restoreDraft, settings, useDraft, useLook, type Valu
 import { files } from '../drawn';
 import { placed } from '../placed';
 import { pageOf, type Rule } from '../rules';
-import { byteprint } from '../shell/AreaMenu';
+import { byteprint } from '../menu/entries';
 import { board, picked } from '../shell/state';
 import { useWide } from '../shell/useMedia';
 import Arrange from './Arrange';

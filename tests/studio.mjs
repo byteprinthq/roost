@@ -49,8 +49,9 @@ const save = async () => {
 const values = () => run(`fetch('/?x=' + Math.random()).then((r) => r.text()).then((html) => JSON.parse(html.match(/window.SiteConfiguration = (.*);/)[1]).theme.settings)`);
 const pick = (all, keys) => Object.fromEntries(keys.map((key) => [key, all[key]]));
 const file = async (selector, path) => {
-    const { result } = await send('Runtime.evaluate', { expression: selector });
-    await send('DOM.setFileInputFiles', { files: [path], objectId: result.objectId });
+    // Made in the page, because the browser may run on another machine.
+    const type = path.endsWith('.json') ? 'application/json' : 'image/png';
+    await run(`(() => { const all = new DataTransfer(); all.items.add(new File([Uint8Array.from(atob('${readFileSync(path).toString('base64')}'), (one) => one.charCodeAt(0))], '${path.split(/[\\/]/).pop()}', { type: '${type}' })); const input = ${selector}; input.files = all.files; input.dispatchEvent(new Event('change', { bubbles: true })); })()`);
 };
 
 const start = await values();
@@ -59,7 +60,8 @@ await studio();
 writeFileSync(`${out}/studio.png`, await admin.shot());
 
 // A colour, a select, a number, a toggle and a picture.
-const changed = { darkBackground: '#123456', side: Object.keys(settings.side.options).find((o) => o !== start.side), menuGap: start.menuGap === settings.menuGap.min ? settings.menuGap.max : settings.menuGap.min, menuFloat: !start.menuFloat };
+// Another colour than the panel has: a value that does not change is no draft.
+const changed = { darkBackground: start.darkBackground === '#123456' ? '#123457' : '#123456', side: Object.keys(settings.side.options).find((o) => o !== start.side), menuGap: start.menuGap === settings.menuGap.min ? settings.menuGap.max : settings.menuGap.min, menuFloat: !start.menuFloat };
 await section('Colours');
 await until(`!!document.querySelector('input[aria-label="${settings.darkBackground.label}, as text"]')`, 'the colour field', 10).catch(async () => { console.log(await run(`[...document.querySelectorAll('.roost-studio input')].slice(0, 20).map((i) => i.getAttribute('aria-label'))`)); });
 await type(`document.querySelector('input[aria-label="${settings.darkBackground.label}, as text"]')`, changed.darkBackground);
@@ -70,6 +72,7 @@ const toggle = `(() => { const all = [...document.querySelectorAll('.roost-studi
 await press(toggle);
 await wait(1500);
 // The draft: the preview shows it, everybody else does not, and it survives a reload.
+await until(`${frame}.documentElement.style.getPropertyValue('--roost-dark-background') === '${changed.darkBackground}' && ${frame}.documentElement.getAttribute('data-roost-float') === '${changed.menuFloat}'`, 'the draft in the preview', 30).catch(() => 0);
 is('preview shows the draft colour', await run(`${frame}.documentElement.style.getPropertyValue('--roost-dark-background')`), changed.darkBackground);
 is('preview shows the draft attribute', await run(`${frame}.documentElement.getAttribute('data-roost-float')`), String(changed.menuFloat));
 is('nothing is saved yet', pick(await values(), Object.keys(changed)), pick(start, Object.keys(changed)));
@@ -91,11 +94,19 @@ const png = resolve(out, 'logo.svg');
 writeFileSync(png, '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="24"><rect width="80" height="24" fill="#c33"/></svg>');
 await section('Menu');
 const input = `[...document.querySelectorAll('.roost-studio input[type=file]')].find((i) => i.parentElement.parentElement.querySelector('p')?.innerText === ${JSON.stringify(settings.logo.label)})`;
-await file(input, png);
-let logo = start.logo;
-for (let i = 0; i < 60 && logo === start.logo; i++) await wait(500), (logo = (await values()).logo);
-is('a new picture is saved', logo !== start.logo && /^\/extension-files\/roost\/[a-f0-9]{40}\.svg$/.test(logo), true);
-is('the old picture is gone', await run(`fetch(${JSON.stringify(start.logo)}, { cache: 'no-store' }).then((r) => r.status)`), 404);
+const replaced = async (before) => {
+    await file(input, png);
+    let now = before;
+    for (let i = 0; i < 60 && now === before; i++) await wait(500), (now = (await values()).logo);
+    return now;
+};
+// Without a picture there is nothing that could be gone: fetch(null) asks for a page of the panel and gets 200.
+const was = start.logo || (await replaced(start.logo));
+is('there is a picture to replace', /^\/extension-files\/roost\//.test(was) && (await run(`fetch(${JSON.stringify(was)}, { cache: 'no-store' }).then((r) => r.status)`)), 200);
+if (!start.logo) await wait(1500);
+const logo = await replaced(was);
+is('a new picture is saved', logo !== was && /^\/extension-files\/roost\/[a-f0-9]{40}\.svg$/.test(logo), true);
+is('the old picture is gone', await run(`fetch(${JSON.stringify(was)}, { cache: 'no-store' }).then((r) => r.status)`), 404);
 
 await send('Page.navigate', { url: `${base}/` });
 await wait(5000);
@@ -182,6 +193,6 @@ is('still nothing changed', await values(), stored);
 const errors = [...new Set(admin.errors)].filter((e) => !/Transition was aborted/.test(e));
 is('no script errors', errors, []);
 console.log(`${checks} checks, ${wrong} wrong`);
-await guest.send('Browser.close').catch(() => {});
-await other.send('Browser.close').catch(() => {});
+await guest.leave();
+await other.leave();
 await admin.close(wrong ? 1 : 0);

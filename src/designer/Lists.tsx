@@ -137,7 +137,7 @@ export function EntriesEditor({ menus, lists, edit }: Pick<Work, 'lists' | 'edit
 
     return (
         <>
-            <p className='text-xs text-muted-foreground'>{t('Pull the entries in the preview to another place, or use the arrows here. The eye leaves one out; its page stays.')}</p>
+            <p className='text-xs text-muted-foreground'>{t('Pull the entries in the preview to another place, or use the arrows here. The eye leaves one out; its page stays.')} {t('While you arrange, all stand in one list, and your order stays one, unless you choose Always in groups.')}</p>
             {groups.map(({ area, title, items }) => {
                 const list = arranged(items, order[area]);
                 const move = (at: number, to: number) => {

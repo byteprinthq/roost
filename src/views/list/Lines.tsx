@@ -1,8 +1,10 @@
+import { soon } from '../../ahead';
 import { PanelLink, cn } from '@pterodactyl/sdk';
 import { Slot, type ServerListItem } from '@pterodactyl/sdk/theme';
 import { useLook } from '../../look';
 import Power from '../../shell/Power';
 import { dot } from '../../shell/dot';
+import { stateWord } from '../../shell/StateSign';
 import { useFacts } from '../../shell/facts';
 import { useStates } from '../../shell/stateOf';
 import Fact from '../../shell/Fact';
@@ -10,7 +12,6 @@ import { ServerWorld } from '../../world/World';
 import { IntoFolder } from './Folders';
 import { t } from '../../lang';
 
-const words: Record<string, string> = { running: t('Running'), offline: t('Off'), starting: t('Starting'), stopping: t('Stopping'), checking: t('Checking') };
 
 /** Servers as short lines without pictures. */
 export default function Lines({ items }: { items: readonly ServerListItem[] }) {
@@ -31,9 +32,9 @@ function Line({ item }: { item: ServerListItem }) {
     return (
         <li data-glide={item.uuid} data-id={item.identifier} className='roost-box roost-strip relative flex min-h-14 flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5'>
             <Slot name='dashboard.serverRow.before' data={item.server} />
-            <span className={cn('size-2.5 shrink-0 rounded-[3px]', dot(word))} role='img' aria-label={words[word] ?? word} title={words[word] ?? word} />
+            <span className={cn('size-2.5 shrink-0 rounded-[3px]', dot(word))} role='img' aria-label={stateWord(word) ?? word} title={stateWord(word) ?? word} />
             <span className='min-w-0 flex-[1_1_9rem]'>
-                <PanelLink dir='auto' destination={{ to: '/server/$id', params: { id: item.identifier } }} className='roost-row-link block truncate font-bold text-foreground no-underline'>
+                <PanelLink {...soon} dir='auto' destination={{ to: '/server/$id', params: { id: item.identifier } }} className='roost-row-link block truncate font-bold text-foreground no-underline'>
                     {item.name}
                 </PanelLink>
                 {look.showAddress && <span className='block truncate text-xs text-muted-foreground tabular-nums'>{item.address ?? t('No address')}</span>}
@@ -90,7 +91,7 @@ export function Names({ items, chosen, choose }: { items: readonly ServerListIte
                             <span dir='auto' className='block truncate text-sm font-bold'>{item.name}</span>
                             {look.showAddress && <span className='block truncate text-xs text-muted-foreground tabular-nums'>{item.address ?? t('No address')}</span>}
                         </span>
-                        <span className={cn('size-2.5 shrink-0 rounded-[3px]', dot(wordOf(item)))} role='img' aria-label={words[wordOf(item)] ?? wordOf(item)} />
+                        <span className={cn('size-2.5 shrink-0 rounded-[3px]', dot(wordOf(item)))} role='img' aria-label={stateWord(wordOf(item)) ?? wordOf(item)} />
                     </button>
                 </li>
             ))}

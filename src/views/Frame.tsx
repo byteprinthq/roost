@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { soon } from '../ahead';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowLeft, Keyboard, Layers, LogOut, Menu, Moon, PanelLeftClose, PanelLeftOpen, Search, Sun, UserRound, X } from 'lucide-react';
 import { Avatar, DropdownMenu, DropdownMenuItem, PanelLink, SpinnerOverlay, cn, usePanelLocation, usePanelNavigate } from '@pterodactyl/sdk';
 import { Main, Slot, View, type ViewProps } from '@pterodactyl/sdk/theme';
@@ -8,7 +9,14 @@ import Alerts from '../shell/Alerts';
 import { PageBoard } from '../board/Board';
 import { useSort } from '../board/drag';
 import { arranged } from '../content';
-import AreaMenu, { AreaPlaces, areaItems, EntryIcon, useEntries } from '../shell/AreaMenu';
+import AreaMenu, { AreaPlaces, EntryIcon, useEntries } from '../shell/AreaMenu';
+import { areaItems } from '../menu/entries';
+import Folded, { useRows } from '../menu/Folded';
+import Remember, { Fade } from '../menu/Remember';
+import { Ask } from '../menu/shown';
+import { person as signedIn } from '../menu/used';
+import { useMenu, type Menu as Groups } from '../menu/useMenu';
+import Back from '../shell/Back';
 import { fitting } from '../shell/fitting';
 import { Drawn } from '../shell/Icon';
 import KeyList from '../shell/KeyList';
@@ -17,7 +25,7 @@ import { useKept } from '../shell/kept';
 import { useKeys, ways } from '../shell/keys';
 import { arranger, designer, isPopup, openWindow, search } from '../shell/state';
 import { useWide } from '../shell/useMedia';
-import { t } from '../lang';
+import { late, t } from '../lang';
 
 const Studio = lazy(() => import('../designer/Studio'));
 const Preview = lazy(() => import('../designer/Preview'));
@@ -26,6 +34,8 @@ const Preview = lazy(() => import('../designer/Preview'));
 export default function Frame(props: ViewProps<'layout.app'>) {
     const { model, children } = props;
     const { area, brand, user, scheme, setScheme } = model;
+    Object.assign(signedIn, { uuid: user.uuid, rootAdmin: user.rootAdmin });
+    late.use();
     const look = useLook();
     const wide = useWide();
     const [narrow, setNarrow] = useKept('menu-as');
@@ -49,6 +59,7 @@ export default function Frame(props: ViewProps<'layout.app'>) {
     const alone = look.focus && area.kind !== 'dashboard';
     const switchScheme = setScheme && (() => setScheme(scheme === 'dark' ? 'light' : 'dark'));
     const list = ways(model);
+    const groups = useMenu(area.kind === 'dashboard' ? null : area);
 
     useEffect(() => setOpen(false), [pathname]);
     useLayoutEffect(() => markPage(pathname), [pathname]);
@@ -63,7 +74,7 @@ export default function Frame(props: ViewProps<'layout.app'>) {
         },
         (letter) => {
             const way = list.find((one) => one.letter === letter);
-            if (way) void navigate(way.destination);
+            if (way) void navigate({ ...way.destination, ...soon });
             return way !== undefined;
         }
     );
@@ -80,13 +91,13 @@ export default function Frame(props: ViewProps<'layout.app'>) {
     );
     const fits = fitting(entries);
     const links = arranged(entries, order).map((link) => (
-        <PanelLink key={link.id} data-entry={link.id} data-key={`main:${link.id}`} destination={link.destination} exact={link.exact} className='roost-item'>
+        <PanelLink {...soon} key={link.id} data-entry={link.id} data-key={`main:${link.id}`} destination={link.destination} exact={link.exact} className='roost-item'>
             <EntryIcon entry={`main:${link.id}`} icon={fits[link.id]} />
             <span className='roost-name min-w-0 flex-1 truncate'>{t(link.label)}</span>
         </PanelLink>
     ));
     const home = (
-        <PanelLink destination={{ to: '/' }} exact className='roost-item'>
+        <PanelLink {...soon} destination={{ to: '/' }} exact className='roost-item'>
             <ArrowLeft className='size-4.5 shrink-0 rtl:-scale-x-100' aria-hidden />
             <span className='roost-name min-w-0 flex-1 truncate'>{t('All servers')}</span>
         </PanelLink>
@@ -144,18 +155,22 @@ export default function Frame(props: ViewProps<'layout.app'>) {
         <div className={cn('roost roost-frame min-h-dvh', !top && 'lg:flex')}>
             <SpinnerOverlay visible={model.signingOut} fixed />
             <div className='roost-back' aria-hidden />
+            {area.kind === 'server' && <Ask server={area.identifier} about={area.server} items={area.nav.items} />}
+            <Fade />
+            {!popup && area.kind !== 'dashboard' && <Remember area={area} />}
             {!popup && (
                 <>
                     {!wide && (
                         <header className='sticky top-0 z-20 flex h-14 items-center border-b border-border bg-sidebar px-4'>
-                            <PanelLink destination={{ to: '/' }} className='flex min-w-0 items-center text-lg font-bold text-foreground no-underline'>
+                            <PanelLink {...soon} destination={{ to: '/' }} className='flex min-w-0 items-center text-lg font-bold text-foreground no-underline'>
                                 {name}
                             </PanelLink>
                         </header>
                     )}
-                    <aside
-                        id='roost-menu'
-                        style={{ '--n': (alone ? 1 : entries.length) + 1 + (area.kind === 'dashboard' ? 0 : areaItems(area).length) } as CSSProperties}
+                    <Side
+                        groups={groups}
+                        first={(alone ? 1 : entries.length) + 1}
+                        rest={area.kind === 'dashboard' ? 0 : areaItems(area).length}
                         className={cn(
                             'border-border bg-sidebar',
                             wide && top && 'sticky top-0 z-20 border-b',
@@ -167,7 +182,7 @@ export default function Frame(props: ViewProps<'layout.app'>) {
                     >
                         {top ? (
                             <div className='page-width flex h-14 items-center gap-1'>
-                                <PanelLink destination={{ to: '/' }} className='me-3 flex min-w-0 items-center text-lg font-bold text-foreground no-underline'>
+                                <PanelLink {...soon} destination={{ to: '/' }} className='me-3 flex min-w-0 items-center text-lg font-bold text-foreground no-underline'>
                                     {name}
                                 </PanelLink>
                                 <nav ref={main} aria-label={t('Main menu')} className={cn('flex min-w-0 flex-1 items-center gap-1', edit && !alone && 'roost-sorting')}>
@@ -183,7 +198,7 @@ export default function Frame(props: ViewProps<'layout.app'>) {
                         ) : (
                             <>
                                 {wide && (
-                                    <PanelLink
+                                    <PanelLink {...soon}
                                         destination={{ to: '/' }}
                                         className={cn('flex min-h-9 shrink-0 items-center text-lg font-bold text-foreground no-underline', rail ? 'roost-item roost-home justify-center' : one ? 'justify-center text-sm' : 'px-3')}
                                     >
@@ -201,7 +216,7 @@ export default function Frame(props: ViewProps<'layout.app'>) {
                                     <View name='app.search' />
                                     <Slot name='nav.items.after' compact={rail} />
                                 </nav>
-                                {area.kind !== 'dashboard' && <AreaMenu area={area} places={!rail} shape={shape} />}
+                                {groups && (area.kind === 'server' || area.kind === 'admin') ? <Folded area={area} menu={groups} places={!rail} shape={shape} /> : area.kind !== 'dashboard' && <AreaMenu area={area} places={!rail} shape={shape} />}
                                 </div>
                                 <div className='mt-auto flex shrink-0 flex-col gap-0.5 border-t border-border pt-3'>
                                     <Links place='menu' />
@@ -209,7 +224,7 @@ export default function Frame(props: ViewProps<'layout.app'>) {
                                         person
                                     ) : (
                                         <>
-                                            <PanelLink destination={{ to: '/account' }} className='roost-item roost-person'>
+                                            <PanelLink {...soon} destination={{ to: '/account' }} className='roost-item roost-person'>
                                                 <i aria-hidden className='contents'><Avatar name={user.uuid} image={user.avatar ?? undefined} size={22} /></i>
                                                 <span className='roost-name min-w-0 flex-1 truncate'>{user.username}</span>
                                             </PanelLink>
@@ -222,15 +237,16 @@ export default function Frame(props: ViewProps<'layout.app'>) {
                         {top && area.kind !== 'dashboard' && (
                             <div className='border-t border-border'>
                                 <div className='page-width py-1'>
-                                    <AreaMenu area={area} places across />
+                                    {groups && area.kind !== 'account' ? <Folded area={area} menu={groups} places across shape='' /> : <AreaMenu area={area} places across />}
                                 </div>
                             </div>
                         )}
-                    </aside>
+                    </Side>
                 </>
             )}
             <div className={cn('min-w-0 flex-1', !wide && !popup && 'pb-16')}>
                 {!popup && <Above rail={rail} area={area} />}
+                {!popup && area.kind !== 'server' && area.kind !== 'dashboard' && <Back area={area} />}
                 <Main>{area.kind === 'dashboard' ? <PageBoard>{children}</PageBoard> : children}</Main>
                 {look.footer && <p className='page-width pb-6 text-center text-xs text-muted-foreground'>{look.footer}</p>}
                 <p className='page-width pb-6 text-center text-xs text-muted-foreground' dir='ltr'>
@@ -243,13 +259,13 @@ export default function Frame(props: ViewProps<'layout.app'>) {
             </div>
             {!wide && !popup && (
                 <nav aria-label={t('Quick')} className='fixed inset-x-0 bottom-0 z-40 grid h-16 grid-cols-4 border-t border-border bg-sidebar text-xs'>
-                    <PanelLink destination={{ to: '/' }} exact className={quick}>
+                    <PanelLink {...soon} destination={{ to: '/' }} exact className={quick}>
                         <Layers className='size-5' aria-hidden />{' '}{t('Servers')}
                     </PanelLink>
                     <button type='button' onClick={() => find?.()} className={quick}>
                         <Search className='size-5' aria-hidden />{' '}{t('Search')}
                     </button>
-                    <PanelLink destination={{ to: '/account' }} className={quick}>
+                    <PanelLink {...soon} destination={{ to: '/account' }} className={quick}>
                         <UserRound className='size-5' aria-hidden />{' '}{t('Account')}
                     </PanelLink>
                     <button type='button' aria-expanded={open} aria-controls='roost-menu' onClick={() => setOpen(!open)} className={quick}>
@@ -264,6 +280,7 @@ export default function Frame(props: ViewProps<'layout.app'>) {
                 ways={list}
                 others={[
                     ['/', t('Search')],
+                    ['Shift F10', t('On an entry of the menu: favourites')],
                     ...(top ? [] : ([['M', t('Menu')]] as const)),
                     ...(switchScheme ? ([['L', t('Light or dark')]] as const) : []),
                     ...(look.windows ? ([['W', t('Console window, on a server')]] as const) : []),
@@ -272,6 +289,26 @@ export default function Frame(props: ViewProps<'layout.app'>) {
             />
             {user.rootAdmin && (preview || designing) && <Suspense>{preview ? <Preview {...props} /> : <Studio {...props} />}</Suspense>}
         </div>
+    );
+}
+
+/** The box of the menu. It knows how many keys there are, so that they fit on a low screen. */
+function Side({ groups, first, rest, className, children }: { groups: Groups | null; first: number; rest: number; className: string; children: ReactNode }) {
+    return groups ? (
+        <Counted groups={groups} first={first} className={className}>
+            {children}
+        </Counted>
+    ) : (
+        <aside id='roost-menu' style={{ '--n': first + rest } as CSSProperties} className={className}>
+            {children}
+        </aside>
+    );
+}
+function Counted({ groups, first, className, children }: { groups: Groups; first: number; className: string; children: ReactNode }) {
+    return (
+        <aside id='roost-menu' style={{ '--n': first + useRows(groups, className.includes('roost-rail')) } as CSSProperties} className={className}>
+            {children}
+        </aside>
     );
 }
 

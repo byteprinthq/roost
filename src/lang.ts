@@ -1,5 +1,6 @@
 import { lazyView as lazy } from '@pterodactyl/sdk/theme';
 import { keyOf } from './key';
+import { shared } from './shell/shared';
 
 /**
  * The words of Roost. In the code stands the English text; the other languages are in resources/lang, written by
@@ -33,18 +34,27 @@ export { w } from './key';
 /** For numbers and dates, with the digits the rest of the panel has. */
 export const tongue = `${page}-u-nu-latn`;
 
+/** Turns true when the words came after the page: whatever shows words around every page draws itself again. */
+export const late = shared(false);
+let shown = false;
 /** One language at a time: the panel itself asks for two in one request, which its own route refuses. */
+const asked = () =>
+    // Without the panel's own code, because the sign-in page shows before that is loaded.
+    fetch(`/locales/locale.json?locale=${short}&namespace=ext-roost::ui${revision ? `&revision=${revision}` : ''}`, { headers: { Accept: 'application/json' } })
+        .then((answer) => answer.json())
+        .then((data: Record<string, Record<string, Record<string, string>>>) => {
+            words = data[short]?.['ext-roost::ui'] ?? {};
+            if (shown) late.set(true);
+        })
+        // English is better than no page.
+        .catch(() => undefined);
+/** After eight seconds the page comes without them, in English, and gets them when they are here. */
 export const ready: Promise<void> =
     short === 'en' || typeof document === 'undefined'
         ? Promise.resolve()
-        : // Without the panel's own code, because the sign-in page shows before that is loaded.
-          fetch(`/locales/locale.json?locale=${short}&namespace=ext-roost::ui${revision ? `&revision=${revision}` : ''}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout?.(8000) })
-              .then((answer) => answer.json())
-              .then((data: Record<string, Record<string, Record<string, string>>>) => {
-                  words = data[short]?.['ext-roost::ui'] ?? {};
-              })
-              // English is better than no page.
-              .catch(() => undefined);
+        : Promise.race([asked(), new Promise<void>((go) => setTimeout(go, 8000))]).then(() => {
+              shown = true;
+          });
 if (short === 'ar' && !document.documentElement.dir) document.documentElement.dir = 'rtl';
 
 /** A part of the panel that waits for its words, so nobody sees a text change its language. Its file is read after them too, so t() also works outside of its functions. */

@@ -1353,6 +1353,18 @@
     "unit": "rem",
     "token": "--roost-menu-gap"
   },
+  "menuAs": {
+    "type": "select",
+    "label": "Many entries",
+    "tab": "Menu",
+    "options": {
+      "fitting": "In groups, or as you ordered them",
+      "groups": "Always in groups",
+      "list": "One list"
+    },
+    "default": "fitting",
+    "help": "On a server the pages of its game stand behind one entry, as tabs. A menu with few entries needs no groups."
+  },
   "menuFace": {
     "type": "select",
     "label": "Entries",

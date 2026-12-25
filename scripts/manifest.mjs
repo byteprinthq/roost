@@ -10,7 +10,7 @@ const { designs } = await import('../src/designer/designs.ts');
 const { scenes } = await import('../src/world/draw.ts');
 const { fonts, stack } = await import('../src/type.ts');
 
-const VERSION = '2.3.2';
+const VERSION = '2.4.0';
 const root = new URL('../', import.meta.url);
 const bad = [];
 for (const { id, recipe } of [...presets, ...designs])
@@ -104,6 +104,7 @@ Object.assign(s, {
     menuKey: number('Size of the entries', 'Menu', 3, [2.25, 4.5, 0.25], 'rem', { token: '--roost-menu-key' }),
     menuIcon: number('Size of the icons', 'Menu', 1.35, [1, 2.25, 0.05], 'rem', { token: '--roost-menu-icon' }),
     menuGap: number('Space between the entries', 'Menu', 0.4, [0, 1, 0.1], 'rem', { token: '--roost-menu-gap' }),
+    menuAs: select('Many entries', 'Menu', { fitting: 'In groups, or as you ordered them', groups: 'Always in groups', list: 'One list' }, { help: 'On a server the pages of its game stand behind one entry, as tabs. A menu with few entries needs no groups.' }),
     menuFace: select('Entries', 'Menu', { keys: 'As keys', plain: 'Without a face' }, { attribute: 'data-roost-menuface' }),
     menuFloat: toggle('Menu with space around it', 'Menu', false, { attribute: 'data-roost-float' }),
     side: select('Side', 'Menu', { left: 'Left', right: 'Right' }, { attribute: 'data-roost-side' }),

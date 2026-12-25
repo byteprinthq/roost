@@ -1,3 +1,4 @@
+import { soon } from '../../ahead';
 import { useRef, useState } from 'react';
 import { ArrowDown, ArrowUp } from 'lucide-react';
 import { PanelLink, cn } from '@pterodactyl/sdk';
@@ -118,7 +119,7 @@ function Row({ item, heads, word, tell }: { item: ServerListItem; heads: readonl
                             )}
                             <span className='min-w-0 flex-1'>
                                 <Slot name='dashboard.serverRow.before' data={item.server} />
-                                <PanelLink dir='auto' destination={{ to: '/server/$id', params: { id: item.identifier } }} className='roost-row-link block truncate font-bold text-foreground no-underline'>
+                                <PanelLink {...soon} dir='auto' destination={{ to: '/server/$id', params: { id: item.identifier } }} className='roost-row-link block truncate font-bold text-foreground no-underline'>
                                     {item.name}
                                 </PanelLink>
                                 {look.showAddress && <span className='block truncate text-xs text-muted-foreground tabular-nums'>{item.address ?? t('No address')}</span>}

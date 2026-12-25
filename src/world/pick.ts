@@ -35,7 +35,7 @@ const hints: typeof games = [
 ];
 
 /** The words of a text, "ShooterGameServer" and "teamspeak3" taken apart as well as whole. */
-const words = (text: string) => new Set(`${text} ${text.replace(/([a-z])([A-Z])/g, '$1 $2')}`.toLowerCase().split(/[^a-z0-9]+/).flatMap((word) => [word, word.replace(/\d+$/, '')]));
+export const words = (text: string) => new Set(`${text} ${text.replace(/([a-z])([A-Z])/g, '$1 $2')}`.toLowerCase().split(/[^a-z0-9]+/).flatMap((word) => [word, word.replace(/\d+$/, '')]));
 
 /** Finds the world for the words a server is described with, or null when nobody can tell. */
 export function guess(texts: readonly (string | null | undefined)[]): Scene | null {

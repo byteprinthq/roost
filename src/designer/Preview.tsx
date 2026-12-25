@@ -7,7 +7,7 @@ import { files, readFiles } from '../drawn';
 import { showDraft, useLook, type Values } from '../look';
 import { placed } from '../placed';
 import { goodTarget, markPage, pageOf } from '../rules';
-import { areaItems } from '../shell/AreaMenu';
+import { areaItems } from '../menu/entries';
 import { fitting } from '../shell/fitting';
 import { grow, remember, shrink, still } from '../shell/glide';
 import { arranger, board, picked } from '../shell/state';
@@ -82,9 +82,12 @@ export default function Preview({ model }: ViewProps<'layout.app'>) {
             if (!before || message.mode !== before.mode || message.signin !== before.signin) return put(message);
             if (message.leap !== before.leap && !still() && document.startViewTransition) {
                 // Another design fades over the one before.
+                // The page takes no part in the panel's own fades (theme.css), here it does.
+                const { style } = document.documentElement;
+                style.viewTransitionName = 'root';
                 const fade = document.startViewTransition(() => put(message));
                 fade.ready.catch(() => undefined);
-                fade.finished.catch(() => undefined);
+                fade.finished.catch(() => undefined).finally(() => style.removeProperty('view-transition-name'));
                 return fade.updateCallbackDone;
             }
             // Under the hand of somebody nothing may lag behind.

@@ -1,4 +1,5 @@
 // Ejected from the classic theme of @pterodactyl/sdk 2.0.0 (views/server/files/FileRows.tsx).
+import { soon } from '../../../ahead';
 import { createContext, memo, use, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
     Copy,
@@ -234,7 +235,7 @@ function Clickable({ entry, children }: { entry: FileManagerEntry; children: Rea
     }
 
     return (
-        <PanelLink aria-label={entry.name} className={detailsClass} destination={entry.destination}>
+        <PanelLink {...soon} aria-label={entry.name} className={detailsClass} destination={entry.destination}>
             {children}
         </PanelLink>
     );

@@ -1,4 +1,5 @@
 // Ejected from the classic theme of @pterodactyl/sdk 2.0.0 (views/server/files/Breadcrumbs.tsx).
+import { soon } from '../../../ahead';
 import { Fragment, type ReactNode } from 'react';
 import { PanelLink } from '@pterodactyl/sdk';
 import type { FileBreadcrumb } from '@pterodactyl/sdk/theme';
@@ -22,7 +23,7 @@ export default function Breadcrumbs({ crumbs, file, children }: Props) {
             {crumbs.map(({ name, path, destination }) =>
                 destination ? (
                     <Fragment key={path}>
-                        <PanelLink destination={destination} className={linkClass}>
+                        <PanelLink {...soon} destination={destination} className={linkClass}>
                             {name}
                         </PanelLink>
                         /
