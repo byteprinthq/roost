@@ -1005,4 +1005,6 @@ return [
     'yours_for_everybody_44dgah' => 'خاصتك، للجميع',
     'zombies' => 'الزومبي',
     'events_and_restarts' => 'الفعاليات وإعادة التشغيل',
+    'wipes_and_copies' => 'المسح والنسخ',
+    'settings_files' => 'ملفات الإعدادات',
 ];

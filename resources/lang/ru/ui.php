@@ -981,4 +981,6 @@ return [
     'yours_for_everybody_44dgah' => 'Вы, для всех',
     'zombies' => 'Зомби',
     'events_and_restarts' => 'События и перезапуски',
+    'wipes_and_copies' => 'Вайпы и копии',
+    'settings_files' => 'Файлы настроек',
 ];

@@ -28,6 +28,17 @@ Roost puts their tabs into its row, so there is one row and not two. For that ea
 changes, and its own row carries `data-game-parts`: Roost hides it and shows it to nobody twice. Which tabs there are, with their names, places and
 rights, stands in `src/menu/tools.ts`.
 
+No two tabs of a row have the same name, in any language. Where the tools of a game do what a page for all games does too, the tools keep the name:
+
+| Page | Beside the tools |
+|---|---|
+| Players | ARK, Rust, FiveM, Project Zomboid, Terraria: "Who was here", it also remembers people who left. Palworld: not in the row, the tools do that too. Satisfactory: Players does not know the game |
+| Saves | Terraria, Palworld, Satisfactory: "Wipes and copies". ARK, Rust, Project Zomboid: not in the row, Saves itself sends people to the tools. FiveM has no saves. Minecraft: not in the row beside Worlds |
+| Market | "Market" where the tools have Mods or Plugins, else "Mods" or "Plugins" |
+| Config | "Settings files" where the tools have Settings, else "Settings" |
+
+What is not in the row keeps its address, and the search finds it. `scripts/check-ways.mjs` compares the names of all games in all languages.
+
 ## Who decides
 
 The first one that says something wins:

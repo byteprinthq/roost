@@ -90,6 +90,45 @@ assert.deepEqual([older.tabs.some(({ id }) => id === 'rusttools'), older.top.som
 assert.equal(row(layout('server', rust, { mods: 'Plugins' }).tabs).map(({ name }) => name).join(', '), 'Wipes, Settings, Config, People, Permissions, Players, Plugins, Market, Switch Game');
 assert.equal(row(layout('server', rust, { mods: 'Plugins', order: ['game', 'rusttools', 'config'] }).tabs).map(({ name }) => name).slice(0, 3).join(', '), 'Switch Game, Wipes, Settings');
 assert.deepEqual([since('1.0.10', '1.0.9'), since('1.0.1', '1.0.2'), since('2.0.0', '1.9.9'), since(undefined, '1.0.0'), since('1.0.2', '1.0.2')], [true, false, true, false, true]);
+
+// Never two of one name in a row: every game with every general extension, in every language, with the names people see.
+// labels.json: what the general extensions call their entry. Where they lie beside Roost, it has to be what they say now.
+const { besides } = await import('../src/menu/tools.ts');
+const { keyOf } = await import('../src/key.ts');
+const labels = JSON.parse(readFileSync('scripts/labels.json', 'utf8'));
+const php = (path) => Object.fromEntries([...readFileSync(path, 'utf8').matchAll(/^ {4}'(\w+)' => '((?:[^'\\]|\\.)*)',$/gm)].map(([, key, text]) => [key, text.replace(/\\(['\\])/g, '$1')]));
+const files = Object.keys(labels), rows = {};
+// These show themselves only where Java or Bedrock runs. The check also takes a panel where they are everywhere.
+const java = ['worlds', 'versions', 'motd', 'network'];
+for (const language of Object.keys(labels.config)) {
+    const said = php(`resources/lang/${language}/ui.php`), t = (text) => said[keyOf(text)] ?? assert.fail(`${language}: "${text}"`);
+    for (const id of files) {
+        const own = `../${id}/resources/lang/${language}/ui.php`;
+        if (existsSync(own)) assert.match(readFileSync(own, 'utf8'), new RegExp(`'menu' => (\\[\\s*'main' => )?'${labels[id][language].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}'`), `labels.json, ${id}, ${language}`);
+    }
+    for (const tool of [...Object.keys(tools), null]) for (const mods of ['Mods', 'Plugins', 'Mods and plugins']) for (const [who, may] of [['all', () => true], ['looks only', (part) => !part.needs && !part.any]]) for (const there of [files, files.filter((id) => !java.includes(id))]) {
+        const pages = [...core, ...(tool ? [page(tool, tool)] : []), ...there.map((id) => page(id, id, { label: labels[id][language] }))];
+        const tabs = layout('server', pages, { mods: t(mods) }).tabs.map((one) => ({ ...one, name: one.name === one.label || one.name === t(mods) ? one.name : t(one.name) }));
+        const parts = (tool ? tools[tool].parts : []).filter(may).map((part) => ({ ...part, name: t(part.rare ? mods : part.name) }));
+        const names = join(tabs, (one) => (one.extensionId === tool ? parts : []), t('Overview'), besides(tool, parts, tabs, t)).map(({ name }) => name);
+        assert.deepEqual(names.filter((name, n) => names.findIndex((one) => one.toLowerCase() === name.toLowerCase()) !== n), [], `${tool}, ${language}, ${who}: ${names.join(', ')}`);
+        if (tool) assert.ok(names.filter((name) => ['Mods', 'Plugins', 'Mods and plugins'].map(t).includes(name)).length <= 1, `${tool}, ${language}, ${who}: ${names.join(', ')}`);
+        if (language === 'en' && who === 'all' && mods === (tool === 'rusttools' ? 'Plugins' : 'Mods') && there === (tool ? there : files) && (tool === null || there !== files)) rows[tool] = names.join(', ');
+    }
+}
+if (process.argv.includes('--rows')) console.log(rows);
+// What a person with all rights reads, in English. Whoever changes a name sees here what stands beside it.
+delete rows.null;
+assert.deepEqual(rows, {
+    arktools: 'Overview, Rates, Settings, People, Who was here, Map, Saves and wipe, Mods, Market, Cluster, Switch Game',
+    cfxtools: 'Overview, Settings files, People, Permissions, Who was here, Resources, Market, Versions, Ready made, Switch Game',
+    rusttools: 'Wipes, Settings, Settings files, People, Permissions, Who was here, Plugins, Market, Switch Game',
+    satisfactorytools: 'Overview, Settings, Settings files, Players, Saves, Wipes and copies, Mods, Server, Switch Game',
+    zomboidtools: 'Overview, Sandbox rules, Settings, Players, Who was here, World reset, Mods, Market, Messages and restarts, Switch Game',
+    terraria: 'Overview, Settings, Settings files, Players, Who was here, Worlds, Wipes and copies, Mods, Market, Version, Events and restarts, Switch Game',
+    palworld: 'Overview, Settings, Settings files, Players, Worlds, Wipes and copies, Mods, Market, Version, Events and restarts, Switch Game',
+});
+
 // The search.
 const best = (term, list) => list.map((names) => [score(term, names), names[0]]).filter(([n]) => n > 0).sort((a, b) => b[0] - a[0])[0]?.[1] ?? null;
 const list = [['Files', 'folder upload'], ['File tools'], ['Backups', 'copy restore'], ['Backups Plus'], ['Databases', 'mysql'], ['اللاعبون', 'Players'], ['الإعدادات', 'Settings'], ['Einstellungen'], ['Sauvegardes'], ['Настройки'], ['备份', 'Backups'], ['Worlds', 'map seed']];

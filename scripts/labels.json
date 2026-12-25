@@ -1,0 +1,83 @@
+{
+    "config": {
+        "en": "Config",
+        "ar": "إعدادات اللعبة",
+        "de": "Spieleinstellungen",
+        "fr": "Paramètres du jeu",
+        "es": "Ajustes del juego",
+        "ru": "Настройки игры",
+        "zh-Hans": "游戏设置"
+    },
+    "players": {
+        "en": "Players",
+        "ar": "اللاعبون",
+        "de": "Spieler",
+        "fr": "Joueurs",
+        "es": "Jugadores",
+        "ru": "Игроки",
+        "zh-Hans": "玩家"
+    },
+    "worlds": {
+        "en": "Worlds",
+        "ar": "العوالم",
+        "de": "Welten",
+        "fr": "Mondes",
+        "es": "Mundos",
+        "ru": "Миры",
+        "zh-Hans": "世界"
+    },
+    "saves": {
+        "en": "Saves",
+        "ar": "ملفات الحفظ",
+        "de": "Spielstände",
+        "fr": "Sauvegardes",
+        "es": "Partidas",
+        "ru": "Сохранения",
+        "zh-Hans": "存档"
+    },
+    "market": {
+        "en": "Market",
+        "ar": "المتجر",
+        "de": "Market",
+        "fr": "Market",
+        "es": "Market",
+        "ru": "Market",
+        "zh-Hans": "Market"
+    },
+    "versions": {
+        "en": "Versions",
+        "ar": "الإصدارات",
+        "de": "Versionen",
+        "fr": "Versions",
+        "es": "Versiones",
+        "ru": "Версии",
+        "zh-Hans": "版本"
+    },
+    "motd": {
+        "en": "Server list",
+        "ar": "قائمة الخوادم",
+        "de": "Serverliste",
+        "fr": "Liste des serveurs",
+        "es": "Lista de servidores",
+        "ru": "Список серверов",
+        "zh-Hans": "服务器列表"
+    },
+    "network": {
+        "en": "Proxy network",
+        "ar": "شبكة الوكيل",
+        "de": "Proxy-Netzwerk",
+        "fr": "Réseau de proxy",
+        "es": "Red con proxy",
+        "ru": "Сеть за прокси",
+        "zh-Hans": "代理网络"
+    },
+    "eggs": {
+        "en": "Switch Game",
+        "ar": "تبديل اللعبة",
+        "de": "Spiel wechseln",
+        "fr": "Changer de jeu",
+        "es": "Cambiar de juego",
+        "ru": "Смена игры",
+        "zh-Hans": "切换游戏"
+    }
+}

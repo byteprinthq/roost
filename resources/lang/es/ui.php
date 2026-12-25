@@ -957,4 +957,6 @@ return [
     'yours_for_everybody_44dgah' => 'Tú, para todos',
     'zombies' => 'Zombis',
     'events_and_restarts' => 'Eventos y reinicios',
+    'wipes_and_copies' => 'Reinicios y copias',
+    'settings_files' => 'Archivos de ajustes',
 ];

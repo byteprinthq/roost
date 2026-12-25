@@ -945,4 +945,6 @@ return [
     'yours_for_everybody_44dgah' => '你，供所有人使用',
     'zombies' => '僵尸',
     'events_and_restarts' => '活动与重启',
+    'wipes_and_copies' => '清档与副本',
+    'settings_files' => '设置文件',
 ];

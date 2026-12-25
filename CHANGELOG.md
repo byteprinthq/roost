@@ -3,6 +3,7 @@
 ## 2.4.0
 
 - On a server, everything for its game stands behind one entry with the name of the game, as tabs. The addresses stay. The tabs of the game's own tools stand in the same row; tools from before that are an entry of their own until you update them
+- No two tabs of a game have the same name: beside the tools of a game, Players is "Who was here", Saves is "Wipes and copies" and Config is "Settings files", and what the tools do as well stays out of the row
 - The rest of the menu, also in the admin area, lies in a few groups that fold. The menu of a server with all extensions fits a laptop without scrolling
 - Favourites with a right press, a long press or Shift F10, and the pages used last, on top of the menu
 - One search for pages, tabs, servers and the admin area, in your language and in English, also with small mistakes. Ctrl K or Ctrl /

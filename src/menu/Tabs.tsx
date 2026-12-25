@@ -1,19 +1,12 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { PanelLink, usePanelLocation, useServerPermission } from '@pterodactyl/sdk';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { PanelLink, useCurrentServerPermissions, usePanelLocation } from '@pterodactyl/sdk';
 import { Navigation, NavigationLink, type ServerLayoutModel } from '@pterodactyl/sdk/theme';
 import { soon } from '../ahead';
 import { t } from '../lang';
 import { installed } from './entries';
 import { join, since } from './join';
-import { tools } from './tools';
+import { besides, tools } from './tools';
 import { useMenu } from './useMenu';
-
-const NONE: readonly string[] = [];
-function Allowed({ needs = NONE, any = NONE, children }: { needs?: readonly string[]; any?: readonly string[]; children: ReactNode }) {
-    const all = useServerPermission([...needs]);
-    const one = [useServerPermission(any[0] ?? []), useServerPermission(any[1] ?? any[0] ?? []), useServerPermission(any[2] ?? any[0] ?? [])];
-    return all && one.some(Boolean) ? children : null;
-}
 
 const MET = 'roost.parts';
 /**
@@ -58,41 +51,64 @@ const partsOf = (extension: string | undefined) => {
     return tool && since(installed().find(({ id }) => id === extension)?.version, tool.since) ? tool.parts : [];
 };
 
+/** What stands behind the # now. The panel tells of a change a moment before the browser has the new address: that is read right after. */
+function useHash(): string {
+    usePanelLocation();
+    const [hash, setHash] = useState(location.hash);
+    useLayoutEffect(() => {
+        let here = true;
+        queueMicrotask(() => here && setHash(location.hash));
+        return () => void (here = false);
+    });
+    return hash;
+}
+/** The router lights a link when its address fits. One that is lit fits by its page alone; another one, on the same page, never does. */
+const litBy = (lit: boolean) => ({ activeOptions: lit ? { exact: false, includeSearch: false, includeHash: false } : { exact: true, includeSearch: true, includeHash: true } }) as object;
+
 /** The pages of the game above each of them, in one line. They are links to the pages as they always were. */
 export default function Tabs({ model }: { model: ServerLayoutModel }) {
     const menu = useMenu({ ...model, kind: 'server' });
     const row = useRef<HTMLElement>(null);
-    // The panel's location also tells when only the part behind the # changes.
-    usePanelLocation();
-    const { hash } = location;
+    const rights = useCurrentServerPermissions();
+    const hash = useHash();
     const here = menu?.game?.here ? menu.open?.id : undefined;
     const tabs = menu?.tabs;
     const tool = tabs?.find(({ extensionId }) => partsOf(extensionId).length);
     const met = useMet(tool?.extensionId, location.pathname.split('/')[2] ?? '', !!tool && tool.id === here);
-    const steps = useMemo(() => join(tabs ?? [], (one) => partsOf(one.extensionId).flatMap((part) => {
-        const name = part.rare ? (JSON.parse(met || '{}') as Record<string, string | undefined>)[part.part] : t(part.name);
-        return name ? [{ ...part, name }] : [];
-    }), t('Overview')), [tabs, met]);
+    const steps = useMemo(() => {
+        const may = (one: string) => rights.includes('*') || rights.includes(one);
+        const parts = partsOf(tool?.extensionId).flatMap((part) => {
+            const name = part.rare ? (JSON.parse(met || '{}') as Record<string, string | undefined>)[part.part] : t(part.name);
+            return name && (part.needs ?? []).every(may) && (!part.any || part.any.some(may)) ? [{ ...part, name }] : [];
+        });
+        return join(tabs ?? [], (one) => (one === tool ? parts : []), t('Overview'), besides(tool?.extensionId, parts, tabs ?? [], t));
+    }, [tabs, tool, met, rights]);
+    // Only the page and its part count: not what else stands in the address, and a part nobody knows is the first one, as in the tools.
+    const asked = new URLSearchParams(hash.slice(1)).get('part');
+    const parts = steps.flatMap(({ part }) => (part ? [part.part] : []));
+    const lit = tool && tool.id === here ? (asked && parts.includes(asked) ? asked : parts[0]) : undefined;
     // On a phone the open one is in view.
     useEffect(() => {
         const [box, one] = [row.current, row.current?.querySelector<HTMLElement>('[data-status=active]')];
         if (!box || !one) return;
         const [a, b] = [box.getBoundingClientRect(), one.getBoundingClientRect()];
         box.scrollBy({ left: b.left + b.width / 2 - a.left - a.width / 2, behavior: 'instant' });
-    }, [here, hash]);
+    }, [here, lit]);
     if (!menu?.game || !here) return null;
 
     return (
-        <div className='roost-row page-width' data-joined={steps.some(({ page, part }) => part && page.id === here) ? '' : undefined}>
+        <div className='roost-row page-width' data-joined={lit === undefined ? undefined : ''}>
             <nav ref={row} aria-label={menu.game.name} className='roost-tabs'>
-                {steps.map(({ page, name, part }, n) =>
+                {steps.map(({ page, name, part, search }, n) =>
                     part ? (
-                        <Allowed key={`${page.id}#${part.part}`} needs={part.needs} any={part.any}>
-                            {/* What the page shows without an address has none here either. */}
-                            <PanelLink destination={{ ...page.from.destination, hash: steps.find((one) => one.page === page && one.part)?.part === part ? undefined : `part=${part.part}` }} {...soon} {...({ activeOptions: { exact: true, includeHash: true } } as object)} data-tab={page.id} data-part={part.part} className='roost-tab'>
-                                {name}
-                            </PanelLink>
-                        </Allowed>
+                        // What the page shows without an address has none here either.
+                        <PanelLink key={`${page.id}#${part.part}`} destination={{ ...page.from.destination, hash: part.part === parts[0] ? undefined : `part=${part.part}` }} {...soon} {...litBy(part.part === lit)} data-tab={page.id} data-part={part.part} className='roost-tab'>
+                            {name}
+                        </PanelLink>
+                    ) : search ? (
+                        <PanelLink key={page.id + n} destination={{ ...page.from.destination, search } as typeof page.from.destination} {...soon} {...litBy(page.id === here)} data-tab={page.id} className='roost-tab'>
+                            {name}
+                        </PanelLink>
                     ) : (
                         <Navigation key={page.id + n} items={[page.from]}>
                             {(item, { badge }) => (
