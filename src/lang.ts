@@ -1,7 +1,7 @@
 import { lazyView as lazy } from '@pterodactyl/sdk/theme';
 import { keyOf } from './key';
 import { shared } from './shell/shared';
-import files from 'virtual:words';
+import files from './files';
 
 /**
  * The words of Roost. In the code stands the English text; the other languages are in resources/lang, written by

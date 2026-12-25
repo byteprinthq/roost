@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.4.2
+## 2.4.3
 
 - Factorio 1.0.0 is a game with tools of its own: its tabs stand in the row of the game, in every language
 - Every page of the panel starts faster: the addresses of Roost are only read when somebody asks for them
