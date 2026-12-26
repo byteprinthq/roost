@@ -26,6 +26,7 @@ import Worlds from './Worlds';
 import { hear, studioKey, tell, type FromPreview, type Key, type Menus, type Mode } from './bridge';
 import { defaults, download, readDesign, restoreLists, useWork } from './work';
 import { t } from '../lang';
+import { marks } from '../mark';
 
 const sections = [
     { id: 'part', label: t('Parts'), icon: ScanSearch },
@@ -43,6 +44,8 @@ const sections = [
     { id: 'Tools', label: t('Tools'), icon: Wrench },
 ] as const;
 type Section = (typeof sections)[number]['id'];
+
+const onPage = marks('data-roost-studio', 'body');
 
 /** The screens to look at. Computer takes the height there is; the others are real devices. */
 const screens = {
@@ -356,7 +359,7 @@ export default function Studio({ model }: ViewProps<'layout.app'>) {
 
     const Look = scheme === 'dark' ? Sun : Moon;
     return createPortal(
-        <section aria-label={t('Loupe')} className='roost roost-studio fixed inset-0 z-45 flex flex-col bg-background text-foreground'>
+        <section ref={onPage} aria-label={t('Loupe')} className='roost roost-studio fixed inset-0 z-45 flex flex-col bg-background text-foreground'>
             <header className='flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b border-border bg-sidebar px-2 py-1.5'>
                 <button type='button' aria-label={t('Close Loupe')} title={t('Close')} onClick={close} className={icon}>
                     <X className='size-5' aria-hidden />

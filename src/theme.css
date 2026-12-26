@@ -1777,7 +1777,7 @@ a[data-ui='list-row'][data-part='root']:hover,
 }
 
 /* Messages of the panel stand over the studio. The panel keeps them in a layer of its own, below everything beside it. */
-body:has(> .roost-studio) > div {
+body[data-roost-studio] > div {
     isolation: auto !important;
 }
 

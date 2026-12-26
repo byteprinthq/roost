@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.4
+
+- Pages answer much sooner on slower computers: the rule that lays messages over the studio no longer makes the browser look through the whole page after every small change
+
 ## 2.4.3
 
 - Factorio 1.0.0 is a game with tools of its own: its tabs stand in the row of the game, in every language
